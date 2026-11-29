@@ -1,0 +1,29 @@
+{
+  "caption": "Most of the work never produces an alert. Every revisit across every area of interest gets reviewed against baseline — and the overwhelming majority of passes close as no change, no cue, no action. That's not idle capacity. That's the collection plan doing its job.\n\nThe ratio matters more than the count. A system that escalates everything is a system nobody trusts by week three. The brief that reaches a desk is the small fraction that cleared triage — the rest is logged, not discarded, in case a later pattern needs it.\n\nScale here isn't measured in detections. It's measured in how much gets looked at and correctly set aside.",
+  "thread": [
+    "Most passes close as no change. That's not failure — that's the collection plan doing its job across every area of interest under standing revisit.",
+    "Escalate everything and the brief stops being read. The volume that gets quietly closed out, pass over pass, is what keeps the fraction that does escalate worth acting on.",
+    "Nothing discarded, though. A no-change pass still gets logged against baseline — because a pattern that builds slowly needs that history later, not just the day it starts moving."
+  ],
+  "card": {
+    "eyebrow": "Operating tempo",
+    "headline": "Most passes close as <em>no change</em>",
+    "sub": "Standing revisit across multiple areas of interest, reviewed against baseline every time. The brief is the fraction that clears triage.",
+    "footright": "Collection plan"
+  },
+  "rationale": "Gives a fresh, abstracted read on operating scale — the triage ratio behind alerts — without touching any angle already used, and reinforces credibility by showing restraint as the default state.",
+  "pillar": "ACTIVITY",
+  "tier": "DRAFT",
+  "illustrative": false,
+  "cites_detection": false,
+  "generated_at": "2026-11-29T16:05:51.910Z",
+  "usage": {
+    "input": 2825,
+    "output": 782
+  },
+  "opsec": {
+    "verdict": "PASS",
+    "reasons": []
+  },
+  "effective_tier": "DRAFT"
+}
