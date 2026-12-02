@@ -1,0 +1,30 @@
+{
+  "caption": "Nigeria's worst floods are not generated inside Nigeria. The major river systems that flood the Niger-Benue basin originate or pass through upstream states with their own dams, their own power demands, and their own release schedules. A decision made upstream, for upstream reasons, arrives downstream as a flood.\n\nThere is no standing mechanism that ties Nigerian flood preparedness to upstream discharge timing in real time. Advisories exist. Coordination is intermittent. The result is a planning gap that sits at a national border and does not move when the water does.\n\nThis is a geography problem before it is a policy problem. Downstream towns absorb a decision they did not make and in most years cannot see coming until the river tells them.",
+  "thread": [
+    "Nigeria's worst floods often start outside Nigeria. Upstream dam releases, made for upstream power and irrigation needs, arrive downstream as a flood event.",
+    "There is no standing real-time link between upstream discharge timing and Nigerian flood preparedness. Advisories exist. Coordination is intermittent, not continuous.",
+    "This is a geography problem before a policy one. The river crosses the decision boundary faster than the information does.",
+    "#FloodRisk #WestAfrica"
+  ],
+  "card": {
+    "eyebrow": "River basin geography",
+    "headline": "The flood starts upstream, <em>before</em> the border",
+    "sub": "Release decisions made outside Nigeria arrive downstream as a flood event. Coordination is intermittent, not standing.",
+    "footright": "Niger-Benue basin"
+  },
+  "rationale": "Introduces the transboundary dimension of dam-driven flooding, a context angle distinct from prior posts about release priorities and theft, using only public hydrology knowledge.",
+  "pillar": "CONTEXT",
+  "tier": "APPROVE",
+  "illustrative": false,
+  "cites_detection": false,
+  "generated_at": "2026-12-02T04:10:20.919Z",
+  "usage": {
+    "input": 2806,
+    "output": 951
+  },
+  "opsec": {
+    "verdict": "PASS",
+    "reasons": []
+  },
+  "effective_tier": "APPROVE"
+}
