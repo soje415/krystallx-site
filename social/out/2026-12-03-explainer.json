@@ -1,0 +1,31 @@
+{
+  "caption": "Optical imagery needs a clear sky. Radar does not.\n\nAn optical sensor collects reflected sunlight, the same way a camera does. Cloud cover blocks that light before it reaches the sensor. In West Africa's rainy season, that means the exact period when flood and incident risk is highest is also the period when optical coverage is weakest.\n\nSynthetic-aperture radar sends its own signal and measures the return. The wavelength passes through cloud, and the sensor does not need daylight to work. It does not see color or fine texture the way optical does, but it reliably reports surface state through overcast when nothing else can.\n\nThis is why a monitoring plan built only on optical imagery has a seasonal blind spot. Radar is how that gap gets closed.",
+  "thread": [
+    "Optical imagery needs a clear sky. Radar does not. That is the whole reason radar matters for flood and incident monitoring in West Africa.",
+    "Optical sensors collect reflected sunlight. Cloud cover blocks it. Rainy season is exactly when you need eyes on the ground and exactly when optical coverage degrades.",
+    "Synthetic-aperture radar transmits its own signal and measures the return. The wavelength passes through cloud cover and does not require daylight.",
+    "Radar gives up fine optical detail — color, texture, fine object ID. It trades that for reliability through the weather that defeats optical.",
+    "A collection plan built on optical alone has a seasonal coverage gap. Radar is how that gap gets closed, not a replacement for optical, a complement to it."
+  ],
+  "card": {
+    "eyebrow": "How collection works",
+    "headline": "Radar doesn't wait for <em>clear</em> sky",
+    "sub": "Optical imagery needs reflected sunlight. Radar sends its own signal and reads through cloud cover, day or night.",
+    "footright": "Synthetic-aperture radar"
+  },
+  "rationale": "Fills a genuine explainer gap (cloud penetration mechanism) not covered by prior cadence/baseline/resolution posts, keeps zero pitch, and ties the lesson to the operationally relevant rainy-season blind spot.",
+  "pillar": "EXPLAINER",
+  "tier": "AUTO",
+  "illustrative": false,
+  "cites_detection": false,
+  "generated_at": "2026-12-03T08:49:21.165Z",
+  "usage": {
+    "input": 2819,
+    "output": 909
+  },
+  "opsec": {
+    "verdict": "PASS",
+    "reasons": []
+  },
+  "effective_tier": "AUTO"
+}
