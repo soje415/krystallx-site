@@ -1,0 +1,31 @@
+{
+  "caption": "A brief is only as good as what happens when someone pushes back on it.\n\nEvery line we write is tied to a specific pass, a specific baseline, and a confidence grade — assessed, not confirmed, unless the imagery says otherwise. That discipline exists because the output is built to be read in a courtroom or a parliamentary inquiry, not just a morning stand-up. If a claim can't survive cross-examination, it doesn't get written.\n\nThe same discipline cuts both ways. Run back against the September 2022 Numan flood, the reach-monitoring array flagged the signature four days ahead of the official warning. Run against the 2021 control year, it stayed quiet — because nothing was there. We publish both results, not just the one that flatters the system.\n\nWe'd rather name a coverage gap than paper over it. An adviser who finds our blind spot on their own trusts us less than one we told first.",
+  "thread": [
+    "A brief is only as good as what happens when someone pushes back on it. Ours is built to survive that, not avoid it.",
+    "Every line ties to a pass, a baseline, a confidence grade. Assessed or confirmed — stated as what it is, not inflated.",
+    "Run back against the real September 2022 Numan flood: the system flagged the signature four days before the official warning. Run against 2021, a quiet year: it stayed quiet. We publish both.",
+    "We name our coverage gaps before anyone else finds them. An adviser who catches our blind spot on their own trusts the next brief less.",
+    "Evidence over assertion. That's the standard we hold ourselves to, not a line for the pitch deck."
+  ],
+  "card": {
+    "eyebrow": "How we work",
+    "headline": "Built to survive <em>cross-examination</em>",
+    "sub": "Every line traces to a pass, a baseline, a confidence grade. Hindcast against Numan 2022: flagged four days early. Against 2021: correctly silent.",
+    "footright": "Methodology"
+  },
+  "rationale": "States the evidentiary standard plainly, reuses the one allowed proof point without repeating prior phrasing, and positions rather than boasts.",
+  "pillar": "MISSION",
+  "tier": "AUTO",
+  "illustrative": false,
+  "cites_detection": false,
+  "generated_at": "2026-12-04T15:45:20.956Z",
+  "usage": {
+    "input": 2771,
+    "output": 817
+  },
+  "opsec": {
+    "verdict": "PASS",
+    "reasons": []
+  },
+  "effective_tier": "AUTO"
+}
