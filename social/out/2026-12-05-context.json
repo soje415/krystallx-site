@@ -1,0 +1,30 @@
+{
+  "caption": "Pipeline theft in the Niger Delta persists because the economics favor it. A single tapped point, run through an artisanal refining setup, returns more than the cost of concealment and disruption. Enforcement raises that cost at the margin. It rarely eliminates the return. That is a standing incentive structure, not a string of isolated incidents.\n\nDam management compounds a separate, slower-moving risk. Reservoir operators schedule releases against generation and irrigation targets. Rainfall totals alone don't predict a downstream flood event — the release decision does, and it's made upstream of where the water arrives. Two inputs, one outcome, measured separately by the people who set them.\n\nNeither pattern is new. Holding both in view across a wide river basin and a long wet season, without losing track of either, is the actual problem.",
+  "thread": [
+    "Pipeline theft in the Niger Delta is an economics problem. Return on a tapped line outweighs the cost of disruption. Patrol cost doesn't change that math — it only shifts it at the margin.",
+    "Downstream flood risk isn't just a rainfall forecast. It's rainfall plus a reservoir release decision made upstream, on a generation and irrigation schedule, not a flood-mitigation one.",
+    "Both patterns are well documented. The hard part is tracking them concurrently across a wide basin for a full wet season — not after the fact, in a single incident report.",
+    "#NigerDelta #FloodSeason"
+  ],
+  "card": {
+    "eyebrow": "Pipeline theft economics",
+    "headline": "The math still <em>favors</em> theft",
+    "sub": "Return on a tapped line outweighs the cost of disruption. Enforcement shifts that math at the margin — it doesn't remove the incentive.",
+    "footright": "Niger Delta / risk economics"
+  },
+  "rationale": "Establishes operational credibility on a widely-reported regional dynamic (theft economics) using a fresh angle not covered in prior posts, while keeping the dam-management reference distinct from earlier phrasing.",
+  "pillar": "CONTEXT",
+  "tier": "APPROVE",
+  "illustrative": false,
+  "cites_detection": false,
+  "generated_at": "2026-12-05T16:13:31.686Z",
+  "usage": {
+    "input": 2806,
+    "output": 2137
+  },
+  "opsec": {
+    "verdict": "PASS",
+    "reasons": []
+  },
+  "effective_tier": "APPROVE"
+}
