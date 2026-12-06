@@ -1,0 +1,30 @@
+{
+  "caption": "Standing collection runs across multiple areas of interest at once — river reaches, pipeline corridors, reservoir basins — on independent revisit cycles, not one at a time.\n\nEach pass triggers its own triage: pull the latest pass, check it against baseline, grade confidence, decide whether it moves to a human. That cycle runs continuously, across the full set, regardless of which area last produced a flagged event.\n\nNo site gets more attention because it made news last month. The schedule doesn't know what happened last month. It knows what the last baseline said and what the latest pass shows.",
+  "thread": [
+    "Standing collection runs across multiple areas of interest in parallel — river reaches, pipeline corridors, reservoir basins — each on its own revisit cycle.",
+    "Every pass triggers the same triage loop: pull latest pass, check against baseline, grade confidence, decide if it goes to a human. That loop doesn't pause between sites.",
+    "No area gets extra attention because it was in the news last month. The schedule runs on baseline and latest pass, not on memory.",
+    "Scale is the point. One site watched well is a case study. Many sites watched on the same discipline is a collection plan."
+  ],
+  "card": {
+    "eyebrow": "Operating tempo",
+    "headline": "Many sites, <em>one</em> discipline",
+    "sub": "Standing collection across multiple areas of interest, each on its own revisit cycle, triaged against baseline every pass.",
+    "footright": "Multi-site monitoring"
+  },
+  "rationale": "Demonstrates scale and operational discipline without disclosing any site, client, or date, filling the ACTIVITY pillar with a genuinely new tempo angle.",
+  "pillar": "ACTIVITY",
+  "tier": "DRAFT",
+  "illustrative": false,
+  "cites_detection": false,
+  "generated_at": "2026-12-06T16:14:19.764Z",
+  "usage": {
+    "input": 2809,
+    "output": 782
+  },
+  "opsec": {
+    "verdict": "PASS",
+    "reasons": []
+  },
+  "effective_tier": "DRAFT"
+}
