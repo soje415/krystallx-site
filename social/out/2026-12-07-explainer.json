@@ -1,0 +1,30 @@
+{
+  "caption": "A false positive is not free. Every alert that reaches a commander consumes attention, and attention is the scarcest resource in a decision cycle. Flag too loosely and the real signal drowns in noise the next time it matters.\n\nThis is why triage exists between detection and brief. Backscatter shift against baseline, confidence grade, cross-check against known seasonal pattern — most candidate anomalies die at this stage and never reach a human. That is not a failure of the system. That is the system working.\n\nThe cost of a missed flood or a missed intrusion is obvious. The cost of crying wolf is slower and quieter: the next real warning gets read with less weight. A collection plan has to protect both.",
+  "thread": [
+    "A false positive is not free. It costs attention, and attention is the scarcest resource in a decision cycle.",
+    "Flag too loosely and the real signal drowns in noise next time it matters. The commander reads the next brief with less weight than the last one deserved.",
+    "This is why triage sits between detection and brief. Baseline deviation, confidence grade, seasonal cross-check — most candidates die here before a human sees them.",
+    "Missing a real event is the obvious failure. Crying wolf is the quiet one. A collection plan has to guard against both, not just the first."
+  ],
+  "card": {
+    "eyebrow": "Collection basics",
+    "headline": "A false <em>positive</em> has a cost too",
+    "sub": "Every alert consumes a commander's attention. Loose triage burns trust the next warning needs.",
+    "footright": "Triage & confidence grading"
+  },
+  "rationale": "Teaches a concrete, under-discussed collection-discipline concept (false-positive cost) without repeating prior cadence/radar/baseline angles, reinforcing analyst credibility.",
+  "pillar": "EXPLAINER",
+  "tier": "AUTO",
+  "illustrative": false,
+  "cites_detection": false,
+  "generated_at": "2026-12-07T20:38:15.608Z",
+  "usage": {
+    "input": 2827,
+    "output": 776
+  },
+  "opsec": {
+    "verdict": "PASS",
+    "reasons": []
+  },
+  "effective_tier": "AUTO"
+}
