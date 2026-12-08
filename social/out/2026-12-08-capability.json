@@ -1,0 +1,31 @@
+{
+  "caption": "A pass tells you what's true at the moment it's taken. It says nothing about what happened between passes.\n\nThe capability: standing radar revisit over designated areas of interest, each pass checked against a historical baseline for that specific location. Confirmed collection, not continuous watch.\n\nThe limit: anything that starts and finishes inside the gap between two passes does not appear in the record. A short-duration event — a single-night discharge, a fast excavation, a transient flood pulse — can close and clear before the next scheduled look. We report what persists into a pass. We do not claim to have seen what didn't.",
+  "thread": [
+    "Radar revisit is a schedule, not a watch. A pass shows what's true the moment it's taken — nothing about the hours either side of it.",
+    "The capability: standing collection across designated areas of interest, each pass checked against that location's own baseline. Confirmed coverage at known intervals.",
+    "The limit: an event that starts and ends inside the gap between two passes leaves no trace in the record. Short-duration activity can close before the next look arrives.",
+    "We report what persists into a pass. We do not report what we didn't see.",
+    "Revisit cadence is set by mission priority, not by hope."
+  ],
+  "card": {
+    "eyebrow": "Collection limits",
+    "headline": "We see what <em>persists</em> into a pass",
+    "sub": "Standing revisit over areas of interest, checked against baseline. Anything that starts and ends between two passes leaves no record.",
+    "footright": "Radar revisit · SAR"
+  },
+  "rationale": "Explains the revisit-vs-coverage-gap mechanic plainly, a capability angle not yet covered, and states the limit as the credibility without any new unverified claims.",
+  "pillar": "CAPABILITY",
+  "tier": "APPROVE",
+  "illustrative": false,
+  "cites_detection": false,
+  "generated_at": "2026-12-08T19:24:16.824Z",
+  "usage": {
+    "input": 2792,
+    "output": 760
+  },
+  "opsec": {
+    "verdict": "PASS",
+    "reasons": []
+  },
+  "effective_tier": "APPROVE"
+}
