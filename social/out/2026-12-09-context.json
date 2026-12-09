@@ -1,0 +1,29 @@
+{
+  "caption": "Nigeria's pipeline network runs thousands of kilometers through terrain that patrol units cannot cover on foot or by vehicle at any density that changes the odds for an operator deciding where to tap a line tonight. That is an area-to-asset ratio problem, not a discipline problem.\n\nThe same ratio applies to flood-prone river reaches. A handful of gauge stations and manual patrols cannot hold continuous watch over hundreds of kilometers of floodplain across a six-month season. The gap isn't effort. It's geography against headcount.\n\nSatellite revisit doesn't solve the ratio by adding more people on the ground. It changes what gets covered without adding boots — a periodic pass over the whole stretch, not a patrol route down a fraction of it.",
+  "thread": [
+    "Nigeria's pipeline network runs thousands of kilometers. No patrol force covers that length at a density that changes an operator's odds tonight. That's an area-to-asset ratio problem, not a willpower problem.",
+    "Same ratio on river reaches in flood season. A few gauge stations and manual patrols can't hold continuous watch over hundreds of kilometers of floodplain for six months straight.",
+    "Satellite revisit doesn't add boots on the ground. It changes what gets covered — a periodic pass over the whole stretch, not a patrol route down a fraction of it."
+  ],
+  "card": {
+    "eyebrow": "Coverage math",
+    "headline": "A <em>ratio</em> problem, not a willpower one",
+    "sub": "Pipeline length and floodplain reach both outscale patrol headcount. Revisit coverage closes the gap without adding personnel.",
+    "footright": "Pipeline & flood terrain"
+  },
+  "rationale": "Reframes two known risk domains around a distinct, non-repeated operational insight — coverage-to-asset ratio — using only public-domain reasoning and no detection claims.",
+  "pillar": "CONTEXT",
+  "tier": "APPROVE",
+  "illustrative": false,
+  "cites_detection": false,
+  "generated_at": "2026-12-09T22:13:08.886Z",
+  "usage": {
+    "input": 2796,
+    "output": 1206
+  },
+  "opsec": {
+    "verdict": "PASS",
+    "reasons": []
+  },
+  "effective_tier": "APPROVE"
+}
