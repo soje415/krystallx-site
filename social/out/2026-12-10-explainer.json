@@ -1,0 +1,30 @@
+{
+  "caption": "A baseline isn't a guess about what normal looks like. It's built from repeated passes over the same ground, confirming what's there when nothing is wrong.\n\nSkip that step and every alert is just noise compared to one snapshot. You need enough history to know a bend in a pipeline right-of-way, a sandbar, a seasonal pool, before you can call anything a deviation.\n\nThat's why a new area of interest doesn't start generating alerts on day one. It starts generating baseline.",
+  "thread": [
+    "A single pass tells you nothing. It's a baseline that tells you something's wrong.",
+    "Baseline is built from repeated revisit over the same ground, confirmed against normal conditions before any change is flagged.",
+    "Rush the baseline and every seasonal pool, sandbar, or shadow reads as an anomaly. That's how false positives get manufactured, not found.",
+    "New areas of interest don't produce alerts on day one. They produce baseline. The alerts come after."
+  ],
+  "card": {
+    "eyebrow": "Collection basics",
+    "headline": "No baseline, <em>no</em> signal",
+    "sub": "An anomaly is only an anomaly against a known normal. Baseline is built from repeated passes, not assumed from one.",
+    "footright": "Change detection"
+  },
+  "rationale": "Introduces a genuinely new technical concept (baseline construction) distinct from cadence/resolution/false-positive posts already used, keeping the explainer pillar educational without repeating prior angles.",
+  "pillar": "EXPLAINER",
+  "tier": "AUTO",
+  "illustrative": false,
+  "cites_detection": false,
+  "generated_at": "2026-12-10T23:52:48.395Z",
+  "usage": {
+    "input": 2813,
+    "output": 815
+  },
+  "opsec": {
+    "verdict": "PASS",
+    "reasons": []
+  },
+  "effective_tier": "AUTO"
+}
