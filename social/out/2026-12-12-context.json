@@ -1,33 +1,30 @@
 {
-  "caption": "Three separate problems share a calendar. They don't share a cause.\n\nFlood season in the Niger-Benue basin is driven by rainfall and by dam release schedules set upstream, including outside Nigeria's borders. Pipeline theft is driven by the economics of refined product markets — a breach point, an artisanal refining site, a transport chain, a buyer. Weather doesn't move that math. Dam management is a basin-wide coordination problem between states that don't report on the same clock.\n\nTreating these as one problem produces one response, usually patrol headcount, applied to three different failure modes. Confirmed: all three recur on a predictable annual window. Assessed: the overlap is why response capacity gets stretched thin at the same time every year. Unknown without ground truth: which of the three is driving a given incident until someone checks.\n\nThe planning error isn't underestimating any one of these. It's merging them into a single seasonal story and building one plan to cover it.",
+  "caption": "Pipeline theft in the Niger Delta is a market, not a series of opportunistic punctures. A tap point feeds a local refining operation. Refined product moves through an established resale network before it reaches a buyer. Each stage has its own economics and its own margin.\n\nTreating theft as a single event — the hole in the pipe — misses where the value actually accumulates. Enforcement that stops at the tap point leaves the refining and resale stages untouched, and the market reconstitutes at a new tap point within weeks.\n\nFlood season and dam-release season run on the same calendar, but they are governed by different actors with different incentives. Pipeline security, flood warning, and reservoir management each need their own collection plan. None of them are solved by the same patrol.",
   "thread": [
-    "Flood season, pipeline theft, and dam releases share a calendar in the Niger-Benue basin. They don't share a cause. Treating them as one problem is a planning error.",
-    "Flood timing: rainfall plus upstream dam release schedules, some set outside Nigeria's borders on an intermittent reporting cycle.",
-    "Pipeline theft: driven by refined product economics — breach, artisanal refining, transport, buyer. Independent of rainfall.",
-    "Dam management: a basin-wide coordination gap between states, not a single agency's failure.",
-    "Confirmed: all three recur annually. Assessed: response capacity gets stretched because the window overlaps. Unknown without ground truth: which is driving a given incident."
+    "Pipeline theft in the Niger Delta is a market: tap point, local refining, resale network. Three stages, three margins.",
+    "Enforcement focused only on the tap point leaves refining and resale untouched. The market reconstitutes at a new tap point within weeks.",
+    "Flood season and dam-release season share a calendar but not a cause, and neither shares a cause with pipeline theft. Three problems. Three collection plans.",
+    "None of this is solved by treating a puncture, a flood, or a release decision as the same kind of event with the same kind of fix."
   ],
   "card": {
-    "eyebrow": "Flood season context",
-    "headline": "Same <em>calendar</em>, different causes",
-    "sub": "Flood timing, pipeline theft, and dam releases overlap every year. They don't share a cause — and one plan can't cover all three.",
-    "footright": "Basin hydrology"
+    "eyebrow": "Theft economics",
+    "headline": "Stolen crude has a <em>supply chain</em>",
+    "sub": "Tapping, local refining, and resale form a working market. A patrol that stops at the puncture leaves the rest of the chain intact.",
+    "footright": "Niger Delta, pipeline security"
   },
-  "rationale": "Gives operators a mental model distinguishing three co-occurring but causally separate seasonal risks, using only public basin/economics knowledge and no detection claim, without repeating prior pillar framings.",
+  "rationale": "Reframes pipeline theft as a multi-stage market economy rather than a single enforcement problem, a context angle not yet used, and keeps strictly to public knowledge with no detection claim.",
   "pillar": "CONTEXT",
   "tier": "APPROVE",
   "illustrative": false,
   "cites_detection": false,
-  "generated_at": "2026-12-12T00:18:34.614Z",
+  "generated_at": "2026-12-12T22:58:36.954Z",
   "usage": {
-    "input": 2774,
-    "output": 1867
+    "input": 2773,
+    "output": 1377
   },
   "opsec": {
-    "verdict": "REVIEW",
-    "reasons": [
-      "REVIEW: internal pillar label \"context\" leaked into the card eyebrow"
-    ]
+    "verdict": "PASS",
+    "reasons": []
   },
   "effective_tier": "APPROVE"
 }
