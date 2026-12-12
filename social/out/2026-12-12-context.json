@@ -1,0 +1,33 @@
+{
+  "caption": "Three separate problems share a calendar. They don't share a cause.\n\nFlood season in the Niger-Benue basin is driven by rainfall and by dam release schedules set upstream, including outside Nigeria's borders. Pipeline theft is driven by the economics of refined product markets — a breach point, an artisanal refining site, a transport chain, a buyer. Weather doesn't move that math. Dam management is a basin-wide coordination problem between states that don't report on the same clock.\n\nTreating these as one problem produces one response, usually patrol headcount, applied to three different failure modes. Confirmed: all three recur on a predictable annual window. Assessed: the overlap is why response capacity gets stretched thin at the same time every year. Unknown without ground truth: which of the three is driving a given incident until someone checks.\n\nThe planning error isn't underestimating any one of these. It's merging them into a single seasonal story and building one plan to cover it.",
+  "thread": [
+    "Flood season, pipeline theft, and dam releases share a calendar in the Niger-Benue basin. They don't share a cause. Treating them as one problem is a planning error.",
+    "Flood timing: rainfall plus upstream dam release schedules, some set outside Nigeria's borders on an intermittent reporting cycle.",
+    "Pipeline theft: driven by refined product economics — breach, artisanal refining, transport, buyer. Independent of rainfall.",
+    "Dam management: a basin-wide coordination gap between states, not a single agency's failure.",
+    "Confirmed: all three recur annually. Assessed: response capacity gets stretched because the window overlaps. Unknown without ground truth: which is driving a given incident."
+  ],
+  "card": {
+    "eyebrow": "Flood season context",
+    "headline": "Same <em>calendar</em>, different causes",
+    "sub": "Flood timing, pipeline theft, and dam releases overlap every year. They don't share a cause — and one plan can't cover all three.",
+    "footright": "Basin hydrology"
+  },
+  "rationale": "Gives operators a mental model distinguishing three co-occurring but causally separate seasonal risks, using only public basin/economics knowledge and no detection claim, without repeating prior pillar framings.",
+  "pillar": "CONTEXT",
+  "tier": "APPROVE",
+  "illustrative": false,
+  "cites_detection": false,
+  "generated_at": "2026-12-12T00:18:34.614Z",
+  "usage": {
+    "input": 2774,
+    "output": 1867
+  },
+  "opsec": {
+    "verdict": "REVIEW",
+    "reasons": [
+      "REVIEW: internal pillar label \"context\" leaked into the card eyebrow"
+    ]
+  },
+  "effective_tier": "APPROVE"
+}
