@@ -1,0 +1,30 @@
+{
+  "caption": "Tasking doesn't pause for a quiet week. The collection plan runs on its own schedule — passes scheduled, imagery pulled, each frame checked against baseline — whether or not anything is making news.\n\nMost weeks produce nothing worth escalating. That is the system working, not the system idle. The value isn't in any single pass. It's in the standing rhythm that means a change gets caught on the pass it first appears, not the one after someone happens to look.\n\nWe don't publish volume numbers. Scale here isn't a headcount — it's revisit discipline held across multiple areas of interest at once, without degrading any one of them to cover the rest.",
+  "thread": [
+    "Tasking runs on schedule, not on headlines. Passes get pulled and checked against baseline whether or not anything is happening.",
+    "Most of that work produces nothing escalation-worthy. That's expected. The system isn't waiting for a story — it's holding a rhythm.",
+    "Scale isn't a headcount. It's sustaining revisit discipline across multiple areas of interest at once, without thinning any one to cover another.",
+    "No pass is more important because something is in the news. Every pass gets the same triage."
+  ],
+  "card": {
+    "eyebrow": "Operating tempo",
+    "headline": "The schedule doesn't wait for a <em>reason</em>",
+    "sub": "Tasking and triage run on a standing cycle across multiple areas of interest, independent of news cycle or headcount.",
+    "footright": "Standing collection"
+  },
+  "rationale": "Shows operational discipline and scale as a quiet constant rather than event-driven, reinforcing credibility without disclosing any detectable specifics.",
+  "pillar": "ACTIVITY",
+  "tier": "DRAFT",
+  "illustrative": false,
+  "cites_detection": false,
+  "generated_at": "2026-12-13T22:42:13.029Z",
+  "usage": {
+    "input": 2769,
+    "output": 823
+  },
+  "opsec": {
+    "verdict": "PASS",
+    "reasons": []
+  },
+  "effective_tier": "DRAFT"
+}
