@@ -1,0 +1,30 @@
+{
+  "caption": "Pattern-of-life analysis flags deviation. It does not identify intent.\n\nA site gets baselined over repeated passes — vehicle presence, structure footprint, activity rhythm. When a pass shows a departure from that baseline, it gets flagged for review. That is the capability: catching the change, not explaining it.\n\nWhat it cannot do is tell you who moved, why, or what happens next. A deviation can be a tapping crew, a maintenance team, or a herder taking shelter. The system surfaces the anomaly. A human still makes the call on what it means.\n\nTreat the flag as a cue to look closer, not a verdict to act on.",
+  "thread": [
+    "Pattern-of-life analysis flags deviation. It does not identify intent.",
+    "A site is baselined over repeated passes — activity rhythm, footprint, presence. A pass that breaks from baseline gets flagged for review.",
+    "It cannot tell you who moved or why. A deviation can be a tapping crew or a maintenance team. The flag is a cue to look closer, not a verdict.",
+    "Revisit cadence sets how fast a new pattern gets caught. The analysis still stops at the anomaly. Attribution is a ground-truth question, not an imagery one."
+  ],
+  "card": {
+    "eyebrow": "Pattern recognition",
+    "headline": "Flags the <em>change</em>, not the cause",
+    "sub": "Baseline built from repeated passes. A break from it gets flagged for review — attribution is a human call, not an imagery one.",
+    "footright": "Pattern-of-life analysis"
+  },
+  "rationale": "Introduces pattern-of-life baselining as a distinct capability while drawing a hard, credibility-building line between anomaly detection and intent attribution, without repeating prior baseline or cadence framings.",
+  "pillar": "CAPABILITY",
+  "tier": "APPROVE",
+  "illustrative": false,
+  "cites_detection": false,
+  "generated_at": "2026-12-15T03:21:40.483Z",
+  "usage": {
+    "input": 2767,
+    "output": 840
+  },
+  "opsec": {
+    "verdict": "PASS",
+    "reasons": []
+  },
+  "effective_tier": "APPROVE"
+}
