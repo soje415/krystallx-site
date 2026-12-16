@@ -14,7 +14,7 @@ const RULE = [
 export function Evidence() {
   useSeo(
     'Evidence — KrystallX Shield',
-    'The Numan flood hindcast, September 2022: the detector flagged the flood four days before the official warning, while the 2021 control year stayed quiet.',
+    'How KrystallX Shield proves its claims across AI intelligence, security and cybersecurity — led by the Numan flood hindcast: flagged four days before the official warning, with the 2021 control year quiet.',
   )
   return (
     <PageShell>
@@ -27,9 +27,9 @@ export function Evidence() {
               One fully reconstructed, dated case. More being certified.
             </h1>
             <p className="text-ink-dim text-[16px] md:text-[17px] max-w-2xl leading-relaxed">
-              We'd rather show you one claim we can fully defend than ten we can't. This page grows only as
-              capabilities clear the same bar the Numan case did — so here is the whole record, the rule that read it,
-              and the numbers underneath, rather than a sentence asking you to take our word for it.
+              We'd rather show you one claim we can fully defend than ten we can't. Across all three practices, this
+              page grows only as work clears the same bar the Numan case did — so here is the whole record, the rule
+              that read it, and the numbers underneath, rather than a sentence asking you to take our word for it.
             </p>
           </Reveal>
         </div>
@@ -38,7 +38,7 @@ export function Evidence() {
       {/* THE CHART — the claim itself, in the measurements */}
       <section className="max-w-[1240px] mx-auto px-7 pt-20 pb-16">
         <Reveal>
-          <div className="font-mono text-[10px] tracking-[0.2em] uppercase text-green mb-3">Hindcast-certified</div>
+          <div className="font-mono text-[10px] tracking-[0.2em] uppercase text-green mb-3">AI Intelligence · Hindcast-certified</div>
           <h2 className="font-display font-bold text-[30px] mb-4 text-balance">The Numan flood, September 2022</h2>
           <p className="text-ink-dim text-[14.5px] leading-relaxed max-w-2xl mb-10">
             The September 2022 Benue River flood at Numan, Adamawa State, was one of the most consequential flood
@@ -133,16 +133,38 @@ export function Evidence() {
       <section className="border-t border-steel">
         <div className="max-w-[1240px] mx-auto px-7 py-20">
           <Reveal>
-            <div className="border border-steel bg-elevated p-8 flex gap-4 items-start max-w-3xl">
-              <span className="w-1.5 h-1.5 mt-1.5 shrink-0 bg-amber" />
-              <p className="text-[13.5px] text-ink-dim leading-relaxed">
-                Additional capabilities — resource-intel detections, maritime dark-vessel flags, threat-map coverage —
-                are live and operating today but not yet listed here, because they haven't been run back against a
-                fully dated, public historical record the way Numan was. That work is ongoing; this page will grow as
-                each one clears the bar.
-              </p>
-            </div>
+            <div className="font-mono text-[10px] tracking-[0.2em] uppercase text-ink-faint mb-3">Status by practice</div>
+            <h2 className="font-display font-bold text-[28px] mb-10 max-w-2xl text-balance">Where each practice&apos;s proof stands today.</h2>
           </Reveal>
+          <div className="grid md:grid-cols-3 gap-px bg-steel border border-steel">
+            {[
+              {
+                name: 'AI Intelligence',
+                color: 'var(--color-cyan)',
+                status: 'One case certified',
+                body: 'Numan, above. Resource-intel detections, maritime dark-vessel flags and threat-map coverage are live today but not yet listed, because they have not been run back against a fully dated public record. They will be added as each one clears the bar.',
+              },
+              {
+                name: 'Security',
+                color: 'var(--color-red)',
+                status: 'Shown in briefing',
+                body: 'Operational security work is never shown publicly, real or illustrative. The state-police deployment tiers and the warrant gate around sensitive capability are published; anything case-specific is shown only to a verified government or law-enforcement entity.',
+              },
+              {
+                name: 'Cybersecurity',
+                color: 'var(--color-green)',
+                status: 'Confidential by design',
+                body: 'Every engagement belongs to the client who authorised it, so we publish no client names, targets or findings. Redacted sample reports and our testing methodology are shared under NDA in a qualified briefing.',
+              },
+            ].map((p, i) => (
+              <Reveal key={p.name} delay={i * 0.07} className="bg-elevated p-7 relative">
+                <div className="absolute top-0 left-0 h-1 w-full" style={{ background: p.color }} />
+                <div className="font-mono text-[10px] tracking-[0.16em] uppercase mb-3" style={{ color: p.color }}>{p.status}</div>
+                <h3 className="font-display font-semibold text-[19px] mb-3 text-ink">{p.name}</h3>
+                <p className="text-[13px] text-ink-dim leading-relaxed">{p.body}</p>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </section>
     </PageShell>
