@@ -12,18 +12,17 @@ export function Footer() {
             </span>
           </div>
           <p className="text-[13px] text-ink-dim leading-relaxed max-w-[26ch]">
-            Satellite-verified intelligence for institutions that protect Nigeria's people, water, and borders.
+            AI-driven intelligence, security and cybersecurity for the institutions that protect Nigeria and West Africa.
           </p>
         </div>
 
         <div>
-          <div className="font-mono text-[10px] tracking-widest uppercase text-ink-faint mb-4">Capabilities</div>
+          <div className="font-mono text-[10px] tracking-widest uppercase text-ink-faint mb-4">Practices</div>
           <ul className="flex flex-col gap-2.5 text-[13px]">
-            <li><Link to="/environmental-intelligence" className="text-ink-dim hover:text-cyan transition-colors">Environmental Intelligence</Link></li>
-            <li><Link to="/maritime-domain-awareness" className="text-ink-dim hover:text-cyan transition-colors">Maritime Domain Awareness</Link></li>
-            <li><Link to="/land-threat-intelligence" className="text-ink-dim hover:text-amber transition-colors">Land &amp; Threat Intelligence</Link></li>
-            <li><Link to="/security-identity" className="text-ink-dim hover:text-red transition-colors">Security &amp; Identity</Link></li>
-            <li><Link to="/state-police-deployment" className="text-ink-dim hover:text-red transition-colors">State Police Deployment</Link></li>
+            <li><Link to="/ai-intelligence" className="text-ink-dim hover:text-cyan transition-colors">AI Intelligence</Link></li>
+            <li><Link to="/security" className="text-ink-dim hover:text-red transition-colors">Security</Link></li>
+            <li><Link to="/cybersecurity" className="text-ink-dim hover:text-green transition-colors">Cybersecurity</Link></li>
+            <li><Link to="/state-police-deployment" className="text-ink-dim hover:text-red transition-colors">State Police C4ISR</Link></li>
           </ul>
         </div>
 

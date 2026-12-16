@@ -2,14 +2,36 @@ import { useState, useRef, useEffect } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 
-const CAPABILITIES = [
-  { to: '/environmental-intelligence', label: 'Environmental Intelligence', color: 'var(--color-cyan)' },
-  { to: '/maritime-domain-awareness', label: 'Maritime Domain Awareness', color: 'var(--color-cyan)' },
-  { to: '/land-threat-intelligence', label: 'Land & Threat Intelligence', color: 'var(--color-amber)' },
-  { to: '/security-identity', label: 'Security & Identity', color: 'var(--color-red)' },
+const PRACTICES = [
+  {
+    to: '/ai-intelligence',
+    label: 'AI Intelligence',
+    color: 'var(--color-cyan)',
+    items: [
+      { to: '/environmental-intelligence', label: 'Environmental Intelligence' },
+      { to: '/maritime-domain-awareness', label: 'Maritime Domain Awareness' },
+      { to: '/land-threat-intelligence', label: 'Land & Threat Intelligence' },
+    ],
+  },
+  {
+    to: '/security',
+    label: 'Security',
+    color: 'var(--color-red)',
+    items: [
+      { to: '/state-police-deployment', label: 'State Police C4ISR' },
+      { to: '/security-identity', label: 'Security & Identity' },
+    ],
+  },
+  {
+    to: '/cybersecurity',
+    label: 'Cybersecurity',
+    color: 'var(--color-green)',
+    items: [
+      { to: '/cybersecurity', label: 'Penetration Testing & Red Teaming' },
+      { to: '/cybersecurity', label: 'Vulnerability & Attack Surface' },
+    ],
+  },
 ]
-
-const DEPLOYMENT = { to: '/state-police-deployment', label: 'State Police Deployment Tiers', color: 'var(--color-red)' }
 
 export function Nav() {
   const [open, setOpen] = useState(false)
@@ -56,7 +78,7 @@ export function Nav() {
               aria-controls="capabilities-menu"
               className="px-4 py-2 text-ink-dim hover:text-ink transition-colors flex items-center gap-1.5"
             >
-              Capabilities
+              Practices
               <svg width="9" height="9" viewBox="0 0 9 9" className={`transition-transform ${open ? 'rotate-180' : ''}`}>
                 <path d="M1 3 L4.5 6.5 L8 3" stroke="currentColor" strokeWidth="1.3" fill="none" />
               </svg>
@@ -70,27 +92,32 @@ export function Nav() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -6 }}
                   transition={{ duration: 0.15 }}
-                  className="absolute top-full left-0 mt-1 w-64 border border-steel bg-elevated shadow-2xl shadow-black/60"
+                  className="absolute top-full left-0 mt-1 w-72 border border-steel bg-elevated shadow-2xl shadow-black/60"
                 >
-                  {CAPABILITIES.map((c) => (
-                    <Link
-                      key={c.to}
-                      to={c.to}
-                      onClick={() => setOpen(false)}
-                      className="flex items-center gap-2.5 px-4 py-3 border-b border-steel last:border-b-0 hover:bg-hover transition-colors normal-case"
-                    >
-                      <span className="w-1.5 h-1.5 shrink-0" style={{ background: c.color }} />
-                      <span className="text-[12.5px] text-ink-dim tracking-normal">{c.label}</span>
-                    </Link>
+                  {PRACTICES.map((p) => (
+                    <div key={p.to} className="border-b border-steel last:border-b-0">
+                      <Link
+                        to={p.to}
+                        onClick={() => setOpen(false)}
+                        className="flex items-center gap-2.5 px-4 pt-3 pb-1.5 hover:bg-hover transition-colors normal-case group/head"
+                      >
+                        <span className="w-1.5 h-1.5 shrink-0" style={{ background: p.color }} />
+                        <span className="text-[12.5px] text-ink tracking-normal font-semibold group-hover/head:text-amber transition-colors">{p.label}</span>
+                      </Link>
+                      <div className="pb-2.5">
+                        {p.items.map((it) => (
+                          <Link
+                            key={it.label}
+                            to={it.to}
+                            onClick={() => setOpen(false)}
+                            className="block pl-9 pr-4 py-1.5 hover:bg-hover transition-colors normal-case"
+                          >
+                            <span className="text-[12px] text-ink-dim tracking-normal">{it.label}</span>
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
                   ))}
-                  <Link
-                    to={DEPLOYMENT.to}
-                    onClick={() => setOpen(false)}
-                    className="flex items-center gap-2.5 px-4 py-3 border-t border-steel bg-void/40 hover:bg-hover transition-colors normal-case"
-                  >
-                    <span className="w-1.5 h-1.5 shrink-0" style={{ background: DEPLOYMENT.color }} />
-                    <span className="text-[12.5px] text-ink-dim tracking-normal">{DEPLOYMENT.label}</span>
-                  </Link>
                 </motion.div>
               )}
             </AnimatePresence>
@@ -135,16 +162,19 @@ export function Nav() {
             className="lg:hidden border-t border-steel bg-elevated overflow-hidden"
           >
             <div className="px-7 py-4 flex flex-col gap-1 font-mono text-[12px] uppercase tracking-wide">
-              {CAPABILITIES.map((c) => (
-                <Link key={c.to} to={c.to} className="py-2.5 text-ink-dim border-b border-steel/60 flex items-center gap-2.5">
-                  <span className="w-1.5 h-1.5 shrink-0" style={{ background: c.color }} />
-                  {c.label}
-                </Link>
+              {PRACTICES.map((p) => (
+                <div key={p.to} className="border-b border-steel/60 py-1">
+                  <Link to={p.to} className="py-2 text-ink flex items-center gap-2.5 font-semibold">
+                    <span className="w-1.5 h-1.5 shrink-0" style={{ background: p.color }} />
+                    {p.label}
+                  </Link>
+                  {p.items.map((it) => (
+                    <Link key={it.label} to={it.to} className="block pl-5 py-1.5 text-ink-dim normal-case tracking-normal text-[11.5px]">
+                      {it.label}
+                    </Link>
+                  ))}
+                </div>
               ))}
-              <Link to={DEPLOYMENT.to} className="py-2.5 text-ink-dim border-b border-steel/60 flex items-center gap-2.5">
-                <span className="w-1.5 h-1.5 shrink-0" style={{ background: DEPLOYMENT.color }} />
-                {DEPLOYMENT.label}
-              </Link>
               <Link to="/mission" className="py-2.5 text-ink-dim border-b border-steel/60">Mission</Link>
               <Link to="/evidence" className="py-2.5 text-ink-dim border-b border-steel/60">Evidence</Link>
               <Link to="/request-briefing" className="mt-3 text-center bg-amber text-void py-2.5">Request Briefing</Link>

@@ -8,47 +8,38 @@ import { SensorBand } from '../components/SensorBand'
 
 const PILLARS = [
   {
-    to: '/environmental-intelligence',
-    tag: 'Shown concretely',
+    to: '/ai-intelligence',
+    tag: 'Geospatial · OSINT',
     color: 'var(--color-cyan)',
     colorClass: 'text-cyan',
     barClass: 'bg-cyan',
-    title: 'Environmental Intelligence',
-    desc: 'Flood, dam, mining, oil-slick, methane, and carbon-MRV monitoring — satellite-driven, verified against real events.',
+    title: 'AI Intelligence',
+    desc: 'Satellite and open-source intelligence, fused by AI and verified against real events — flood, dam, maritime, pipeline, mineral, and national threat mapping.',
   },
   {
-    to: '/maritime-domain-awareness',
-    tag: 'Shown concretely',
-    color: 'var(--color-cyan)',
-    colorClass: 'text-cyan',
-    barClass: 'bg-cyan',
-    title: 'Maritime Domain Awareness',
-    desc: 'Vessel tracking, dark-vessel and illegal-bunkering detection, flare and methane watch, and SAR — day or night, clear skies or cloud cover.',
-  },
-  {
-    to: '/land-threat-intelligence',
-    tag: 'Shown concretely',
-    color: 'var(--color-amber)',
-    colorClass: 'text-amber',
-    barClass: 'bg-amber',
-    title: 'Land & Threat Intelligence',
-    desc: 'ISR sweep pipeline, holdsite and mining-camp detection, national threat mapping, orbital tracking.',
-  },
-  {
-    to: '/security-identity',
-    tag: 'Outcome-only',
+    to: '/security',
+    tag: 'Threat · C4ISR',
     color: 'var(--color-red)',
     colorClass: 'text-red',
     barClass: 'bg-red',
-    title: 'Security & Identity',
-    desc: 'Warrant-gated identity verification and signals intelligence, under full judicial audit trail.',
+    title: 'Security',
+    desc: 'Physical and threat intelligence, holdsite and ISR detection, and C4ISR for state policing — the command picture a force needs to act, under judicial accountability.',
+  },
+  {
+    to: '/cybersecurity',
+    tag: 'Offensive · Defensive',
+    color: 'var(--color-green)',
+    colorClass: 'text-green',
+    barClass: 'bg-green',
+    title: 'Cybersecurity',
+    desc: 'AI-assisted penetration testing, red-team and phishing simulation, vulnerability assessment, and continuous attack-surface monitoring for government and enterprise.',
   },
 ]
 
 export function Home() {
   useSeo(
-    'KrystallX Shield — Satellite-Verified Intelligence for Nigeria & West Africa',
-    'Satellite-verified flood, maritime, and threat intelligence for Nigeria and West Africa, under full judicial accountability. We saw the Numan flood four days before the official warning did.',
+    'KrystallX Shield — AI Intelligence, Security & Cybersecurity',
+    'An AI-driven intelligence, security and cybersecurity consultancy for Nigeria and West Africa. Satellite and OSINT intelligence, threat and C4ISR security, and offensive-and-defensive cyber — every claim traceable to a real, running system.',
   )
   return (
     <PageShell>
@@ -63,12 +54,12 @@ export function Home() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
             >
-              <Eyebrow>Environmental &amp; Security Intelligence · Nigeria &amp; West Africa</Eyebrow>
+              <Eyebrow>AI Intelligence · Security · Cybersecurity · Nigeria &amp; West Africa</Eyebrow>
               <h1 className="font-display font-bold text-[clamp(38px,6vw,68px)] leading-[1.02] tracking-tight mb-8 text-balance">
-                We saw the Numan flood <em className="text-amber not-italic">four days</em> before the official warning did.
+                We see it coming — then help you <em className="text-amber not-italic">act on it</em>, and defend it.
               </h1>
               <p className="text-ink-dim text-[17px] md:text-[19px] max-w-xl leading-relaxed mb-10">
-                One platform for security and environmental intelligence — flood and dam early warning, maritime and pipeline monitoring, threat detection, and C4ISR for state policing. Satellite-verified, under full judicial accountability where it counts.
+                An AI-driven intelligence, security and cybersecurity consultancy. Satellite and OSINT intelligence, threat and C4ISR security, and offensive-and-defensive cyber — three practices, one standard: every claim traces to a real, running system.
               </p>
               <div className="flex flex-wrap items-center gap-4">
                 <Link
@@ -118,7 +109,7 @@ export function Home() {
             <StatCounter value={10} label="Dams monitored" />
             <StatCounter value={4} suffix="D" label="Numan lead time" />
             <StatCounter value={24} suffix="/7" label="Satellite sweep cadence" />
-            <StatCounter value={4} label="Capability pillars" />
+            <StatCounter value={3} label="Practices" />
           </motion.div>
         </div>
       </section>
@@ -126,10 +117,10 @@ export function Home() {
       {/* PILLARS */}
       <section className="max-w-[1240px] mx-auto px-7 py-24">
         <Reveal>
-          <div className="font-mono text-[10px] tracking-[0.2em] uppercase text-ink-faint mb-3">What we watch, what we verify</div>
-          <h2 className="font-display font-bold text-[32px] mb-14 max-w-2xl text-balance">Four pillars. One console.</h2>
+          <div className="font-mono text-[10px] tracking-[0.2em] uppercase text-ink-faint mb-3">What we do</div>
+          <h2 className="font-display font-bold text-[32px] mb-14 max-w-2xl text-balance">Three practices. One standard.</h2>
         </Reveal>
-        <div className="grid md:grid-cols-2 gap-px bg-steel border border-steel">
+        <div className="grid md:grid-cols-3 gap-px bg-steel border border-steel">
           {PILLARS.map((p, i) => (
             <Reveal key={p.to} delay={i * 0.08}>
               <Link to={p.to} className="group block bg-elevated hover:bg-hover transition-colors p-8 h-full relative overflow-hidden">

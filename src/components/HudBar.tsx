@@ -6,7 +6,7 @@ export function HudBar() {
           <span className="w-1.5 h-1.5 rounded-full bg-green shadow-[0_0_6px_var(--color-green)] animate-pulse" />
           System Nominal
         </span>
-        <span className="hidden sm:inline text-ink-faint">Nigeria &amp; West Africa · Satellite Intelligence</span>
+        <span className="hidden sm:inline text-ink-faint">Nigeria &amp; West Africa · AI Intelligence · Security · Cyber</span>
       </div>
     </div>
   )

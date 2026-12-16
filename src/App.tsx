@@ -5,6 +5,9 @@ import { HudBar } from './components/HudBar'
 import { Nav } from './components/Nav'
 import { Footer } from './components/Footer'
 import { Home } from './pages/Home'
+import { AiIntelligence } from './pages/AiIntelligence'
+import { SecurityPractice } from './pages/SecurityPractice'
+import { Cybersecurity } from './pages/Cybersecurity'
 import { Environmental } from './pages/Environmental'
 import { Maritime } from './pages/Maritime'
 import { LandThreat } from './pages/LandThreat'
@@ -29,6 +32,9 @@ function AnimatedRoutes() {
     <AnimatePresence mode="wait">
       <Routes location={location} key={location.pathname}>
         <Route path="/" element={<Home />} />
+        <Route path="/ai-intelligence" element={<AiIntelligence />} />
+        <Route path="/security" element={<SecurityPractice />} />
+        <Route path="/cybersecurity" element={<Cybersecurity />} />
         <Route path="/environmental-intelligence" element={<Environmental />} />
         <Route path="/maritime-domain-awareness" element={<Maritime />} />
         <Route path="/land-threat-intelligence" element={<LandThreat />} />
