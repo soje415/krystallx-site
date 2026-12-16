@@ -75,7 +75,7 @@ export async function notify(post, cardPath, slug, tier, publishResult, env = pr
     header,
     '',
     `<b>${esc(post.card.headline.replace(/<\/?em>/g, ''))}</b>`,
-    `<i>${esc(post.pillar)} · ${slug}</i>`,
+    `<i>${esc(post.practice ?? '')} · ${esc(post.pillar)} · ${slug}</i>`,
     '',
     esc(trim(post.caption, 550)),
     flags,

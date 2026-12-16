@@ -8,7 +8,10 @@ on:
   workflow_dispatch:
     inputs:
       pillar:
-        description: 'Force a pillar (EXPLAINER, CAPABILITY, CONTEXT, MISSION, PROOF, ACTIVITY)'
+        description: 'Force a content type (EXPLAINER, CAPABILITY, CONTEXT, MISSION, PROOF, ACTIVITY)'
+        required: false
+      practice:
+        description: 'Force a practice (ai, security, cyber, firm)'
         required: false
       days:
         description: 'How many days to generate'
@@ -56,7 +59,8 @@ jobs:
         run: |
           node social/run.mjs \
             --days "${{ github.event.inputs.days || '1' }}" \
-            ${{ github.event.inputs.pillar && format('--pillar {0}', github.event.inputs.pillar) || '' }}
+            ${{ github.event.inputs.pillar && format('--pillar {0}', github.event.inputs.pillar) || '' }} \
+            ${{ github.event.inputs.practice && format('--practice {0}', github.event.inputs.practice) || '' }}
 
       - name: Commit the queue
         run: |

@@ -8,15 +8,19 @@
  * AYRSHARE_API_KEY nor META_ACCESS_TOKEN set, publishing is a no-op dry run
  * and posts still land in the queue.
  *
- *   node social/run.mjs                 # today's pillar
- *   node social/run.mjs --pillar EXPLAINER
- *   node social/run.mjs --days 7        # generate a week ahead
+ *   node social/run.mjs                                  # today's slot
+ *   node social/run.mjs --pillar EXPLAINER               # type forced, default practice
+ *   node social/run.mjs --pillar EXPLAINER --practice cyber
+ *   node social/run.mjs --practice security              # today's type, forced practice
+ *   node social/run.mjs --days 7                         # generate a week ahead
+ *
+ * Practices: ai | security | cyber | firm (full ids also accepted).
  */
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync } from 'node:fs'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { execFileSync } from 'node:child_process'
-import { PILLARS, pillarForDate } from './pillars.mjs'
+import { resolveSlot, tierFor } from './pillars.mjs'
 import { opsecCheck } from './opsec.mjs'
 import { generatePost } from './generate.mjs'
 import { publishPost as publishMeta } from './publish.mjs'
@@ -91,11 +95,12 @@ function publisher() {
   return publishMeta
 }
 
-async function runOne(pillar, dateStr) {
-  const slug = `${dateStr}-${pillar.id.toLowerCase()}`
+async function runOne(pillar, practice, dateStr) {
+  // Slug must stay well under Telegram's 64-byte callback_data cap ("ok:" + slug).
+  const slug = `${dateStr}-${pillar.id.toLowerCase()}-${practice.code}`
   process.stdout.write(`\n── ${slug} ──\n`)
 
-  const post = await generatePost(pillar, recentHeadlines())
+  const post = await generatePost(pillar, practice, recentHeadlines(), tierFor(pillar, practice))
   const gate = opsecCheck(post)
   post.opsec = gate
 
@@ -106,7 +111,9 @@ async function runOne(pillar, dateStr) {
   }
 
   // A REVIEW verdict overrides the pillar's tier — it cannot auto-publish.
-  const effectiveTier = gate.verdict === 'REVIEW' ? 'APPROVE' : post.tier
+  // It only ever tightens: a flagged DRAFT stays DRAFT (it used to drop to
+  // APPROVE, i.e. a REVIEW flag made a never-auto post one tap from going out).
+  const effectiveTier = gate.verdict === 'REVIEW' && post.tier === 'AUTO' ? 'APPROVE' : post.tier
   post.effective_tier = effectiveTier
 
   const card = renderCard(post, slug)
@@ -147,13 +154,13 @@ async function main() {
 
   const days = Number(arg('--days') ?? 1)
   const forced = arg('--pillar')
+  const forcedPractice = arg('--practice')
 
   const results = []
   for (let d = 0; d < days; d++) {
     const date = new Date(Date.now() + d * 86_400_000)
-    const pillar = forced ? PILLARS[forced.toUpperCase()] : pillarForDate(date)
-    if (!pillar) throw new Error(`unknown pillar: ${forced}`)
-    results.push(await runOne(pillar, date.toISOString().slice(0, 10)))
+    const { pillar, practice } = resolveSlot({ pillar: forced, practice: forcedPractice, date })
+    results.push(await runOne(pillar, practice, date.toISOString().slice(0, 10)))
   }
 
   const killed = results.filter((r) => r.killed).length

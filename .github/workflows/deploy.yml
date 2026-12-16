@@ -10,6 +10,12 @@ name: Deploy to Cloudflare Pages
 on:
   push:
     branches: [main]
+  # The social workflow pushes with GITHUB_TOKEN, and GitHub never starts
+  # other workflows from a GITHUB_TOKEN push — so its daily commit alone would
+  # never deploy the new card. Chain off the run finishing instead.
+  workflow_run:
+    workflows: ['Daily social post']
+    types: [completed]
   workflow_dispatch:
 
 concurrency:
@@ -18,6 +24,7 @@ concurrency:
 
 jobs:
   deploy:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

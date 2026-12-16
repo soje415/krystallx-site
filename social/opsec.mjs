@@ -56,6 +56,50 @@ const OVERCLAIM = [
 const MARKET_CLAIM =
   /\b(the (only|first)|world'?s first)\s+(\w+\s+){0,3}(platform|system|company|firm|provider|solution|service|product|technology|tool)\b/i
 
+/* ---------- Cybersecurity practice (added 2026-12-16) ---------- */
+
+/**
+ * Anything a reader could run against a system. Principle-level writing never
+ * needs these, so a hit means the model drifted into a how-to: KILL.
+ */
+const EXPLOIT_PATTERNS = [
+  /```/,                                            // code fence
+  /\bunion\s+(all\s+)?select\b/i,                  // SQLi
+  /'\s*or\s*'?\d+'?\s*=\s*'?\d+/i,                   // ' OR '1'='1
+  /<\s*script\b/i,                                  // XSS payload
+  /\/etc\/(passwd|shadow)\b/i,
+  /\b(msfvenom|msfconsole|meterpreter)\b/i,
+  /\b(curl|wget)\s+-?\S*\s*https?:\/\//i,             // download-and-run
+  /\bnc\s+-[a-z]*e\b/i,                              // netcat exec
+  /\b(powershell|bash|cmd(\.exe)?)\s+-[a-z]+\s+\S/i,  // command lines
+]
+
+/** Claiming to have got into someone's systems: a legal problem, not a tone one. */
+const BREACH_CLAIM =
+  /\b(we|our\s+(team|testers?|analysts?|red\s*team))\s+(have\s+|had\s+|recently\s+)?(hacked|breached|compromised|exploited|broke\s+into|gained\s+(access|entry)|got\s+(in|into)|pwned|owned)\b/i
+
+/** Implies a specific engagement or client, which we never publish. */
+const ENGAGEMENT_CLAIM =
+  /\b(our|a\s+recent|one\s+of\s+our|in\s+a\s+recent)\s+(client|engagement|pentest|penetration\s+test|assessment|red[\s-]?team(\s+exercise)?)\b/i
+
+const IPV4 = /\b(?:(?:25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(?:25[0-5]|2[0-4]\d|1?\d?\d)\b/
+
+/** Any host or URL except our own: could identify a target. */
+const HOSTNAME =
+  /\bhttps?:\/\/\S+|\b(?:[a-z0-9-]+\.)+(?:com|org|net|ng|gov|edu|io|co|info|biz)\b/gi
+
+/** Named organisations by shape, so no list of real names lives in this repo. */
+const ORG_NAME = [
+  /\b(?:[A-Z][A-Za-z&'-]+\s+){1,4}(?:Bank|Ministry|Agency|Commission|Authority|Corporation|Institute|University|Hospital|Plc|PLC|Limited|Ltd)\b/,
+  /\b(?:Ministry|Bank|University|Office|Department)\s+of\s+[A-Z]/,
+]
+
+/** Naming offensive tooling from a government-facing firm reads badly out of context. */
+const OFFENSIVE_TOOLS = [
+  'metasploit', 'cobalt strike', 'mimikatz', 'sqlmap', 'burp suite', 'gophish',
+  'nmap', 'kali linux', 'hashcat', 'john the ripper', 'bloodhound',
+]
+
 /** Decimal degrees, DMS, and "12.34N 5.67E" style coordinate pairs. */
 const COORD_PATTERNS = [
   /-?\d{1,2}\.\d{3,}\s*[,°]\s*-?\d{1,3}\.\d{3,}/,
@@ -115,6 +159,28 @@ export function opsecCheck(post) {
     review('unverifiable market-position claim ("the only/first ... platform")')
   }
 
+  // Cybersecurity checks run on every post, not just cyber ones: a security
+  // or firm post can drift into the same territory.
+  for (const p of EXPLOIT_PATTERNS) {
+    if (p.test(text)) { kill('contains exploit, payload or command-line detail'); break }
+  }
+  if (BREACH_CLAIM.test(text)) kill('claims or implies we got into someone\'s systems')
+  if (IPV4.test(text)) kill('contains an IP address')
+  const hosts = (text.match(HOSTNAME) ?? []).filter((h) => !/krystallxsheild\.org/i.test(h))
+  if (hosts.length) review(`names a host or URL ("${hosts[0]}")`)
+  if (ENGAGEMENT_CLAIM.test(text)) review('implies a specific client or engagement')
+  for (const p of ORG_NAME) {
+    const m = text.match(p)
+    if (m) { review(`looks like a named organisation ("${m[0].trim()}")`); break }
+  }
+  for (const hit of found(lower, OFFENSIVE_TOOLS)) {
+    review(`names offensive tooling ("${hit}")`)
+  }
+  // The Numan hindcast is the AI Intelligence practice's proof, not cyber's.
+  if (post.practice === 'CYBERSECURITY' && /\bnuman\b/i.test(text)) {
+    review('cybersecurity post borrows the geospatial proof point')
+  }
+
   // A specific detection claim needs a traceable record behind it. This is the
   // rule that protects the brand's entire "every claim traces to a real running
   // system" promise.
@@ -134,7 +200,10 @@ export function opsecCheck(post) {
   }
 
   // Internal routing labels must never reach a public graphic.
-  const PILLAR_IDS = ['explainer', 'capability', 'context', 'mission', 'proof', 'activity']
+  const PILLAR_IDS = [
+    'explainer', 'capability', 'context', 'mission', 'proof', 'activity',
+    'ai_intelligence',
+  ]
   const eyebrow = (post.card?.eyebrow ?? '').toLowerCase()
   for (const id of PILLAR_IDS) {
     if (eyebrow.includes(id)) review(`internal pillar label "${id}" leaked into the card eyebrow`)

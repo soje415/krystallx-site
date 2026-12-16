@@ -157,10 +157,11 @@ async function publishToZernio(env: Env, slug: string, post: { caption: string; 
 }
 
 /** Kick off a generation run in GitHub Actions. */
-async function dispatchRun(env: Env, pillar: string | null, days: string) {
+async function dispatchRun(env: Env, pillar: string | null, practice: string | null, days: string) {
   if (!env.GITHUB_TOKEN || !env.GITHUB_REPO) return 'GitHub not configured'
   const inputs: Record<string, string> = { days }
   if (pillar) inputs.pillar = pillar.toUpperCase()
+  if (practice) inputs.practice = practice
   const res = await fetch(
     `https://api.github.com/repos/${env.GITHUB_REPO}/actions/workflows/social.yml/dispatches`,
     {
@@ -231,21 +232,42 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
   // ---- Commands ----
   const msg = update.message
   if (msg?.text && String(msg.chat?.id) === env.TELEGRAM_OWNER_CHAT_ID) {
-    const [cmd, a, b] = msg.text.trim().split(/\s+/)
+    const [cmd, ...args] = msg.text.trim().split(/\s+/)
     let reply: string
 
     if (cmd === '/post') {
-      // /post              → today's pillar, 1 day
-      // /post explainer    → forced pillar
-      // /post explainer 3  → forced pillar, 3 days
-      reply = await dispatchRun(env, a ?? null, b ?? '1')
+      // Arguments in any order: a content type, a practice, a day count.
+      //   /post                        → today's slot, 1 day
+      //   /post cyber                  → today's type, Cybersecurity
+      //   /post explainer security 3   → forced type + practice, 3 days
+      const TYPES = ['explainer', 'capability', 'context', 'mission', 'proof', 'activity']
+      const PRACTICES: Record<string, string> = {
+        ai: 'ai', intelligence: 'ai', security: 'security', sec: 'security',
+        cyber: 'cyber', cybersecurity: 'cyber', firm: 'firm',
+      }
+      let pillar: string | null = null
+      let practice: string | null = null
+      let days = '1'
+      let bad: string | null = null
+      for (const raw of args) {
+        const t = raw.toLowerCase()
+        if (/^\d+$/.test(t)) days = String(Math.min(7, Math.max(1, Number(t))))
+        else if (TYPES.includes(t)) pillar = t
+        else if (PRACTICES[t]) practice = PRACTICES[t]
+        else bad = raw
+      }
+      reply = bad
+        ? `Didn't recognise "${bad}". /help for options.`
+        : await dispatchRun(env, pillar, practice, days)
     } else if (cmd === '/start' || cmd === '/help') {
       reply =
         'KrystallX social.\n\n' +
         '/post — generate today\'s post\n' +
-        '/post explainer — force a pillar\n' +
-        '/post explainer 3 — several days\n\n' +
-        'Pillars: explainer, capability, context, mission, proof, activity\n' +
+        '/post cyber — today\'s type, for one practice\n' +
+        '/post explainer security — force type and practice\n' +
+        '/post explainer 3 — several days (max 7)\n\n' +
+        'Types: explainer, capability, context, mission, proof, activity\n' +
+        'Practices: ai, security, cyber, firm\n' +
         'Queued posts arrive here with Approve / Reject buttons.'
     } else {
       reply = 'Unknown command. /help for options.'
