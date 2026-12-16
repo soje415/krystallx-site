@@ -5,7 +5,7 @@ import { useSeo } from '../lib/seo'
 import { HeroGlobe } from '../components/HeroGlobe'
 import { OrbitTelemetry } from '../components/OrbitTelemetry'
 import { SensorBand } from '../components/SensorBand'
-import { VenomButton, ParallaxScene, ParallaxLayer, ScrollDrift, TiltCard } from '../components/fx'
+import { ScrollRevealText, MagneticButton, ParallaxScene, ParallaxLayer, ScrollDrift, TiltCard } from '../components/fx'
 
 const PILLARS = [
   {
@@ -65,8 +65,8 @@ export function Home() {
               <p className="text-ink-dim text-[17px] md:text-[19px] max-w-xl leading-relaxed mb-10">
                 An AI-driven intelligence, security and cybersecurity consultancy. Satellite and OSINT intelligence, threat and C4ISR security, and offensive-and-defensive cyber — three practices, one standard: every claim traces to a real, running system.
               </p>
-              <div className="flex flex-wrap items-center gap-4">
-                <VenomButton to="/request-briefing">Request a Briefing →</VenomButton>
+              <div className="flex flex-wrap items-center gap-x-7 gap-y-4">
+                <MagneticButton to="/request-briefing">Request a Briefing →</MagneticButton>
                 <Link
                   to="/evidence"
                   className="inline-flex items-center gap-2 font-mono text-[12px] tracking-wider uppercase border border-steel text-ink-dim px-7 py-4 hover:border-ink-faint hover:text-ink transition-colors"
@@ -123,7 +123,7 @@ export function Home() {
       <section className="max-w-[1240px] mx-auto px-7 py-24">
         <Reveal>
           <div className="font-mono text-[10px] tracking-[0.2em] uppercase text-ink-faint mb-3">What we do</div>
-          <h2 className="font-display font-bold text-[32px] mb-14 max-w-2xl text-balance">Three practices. One standard.</h2>
+          <ScrollRevealText className="font-display font-bold text-[32px] mb-14 max-w-2xl text-balance" text="Three practices. One standard." />
         </Reveal>
         <div className="grid md:grid-cols-3 gap-px bg-steel border border-steel">
           {PILLARS.map((p, i) => (
@@ -155,9 +155,7 @@ export function Home() {
               <div className="font-mono text-[10px] tracking-[0.2em] uppercase text-red mb-3">
                 State Police Deployment · C4ISR
               </div>
-              <h2 className="font-display font-bold text-[30px] mb-5 text-balance">
-                A new police force needs a command picture, not just officers.
-              </h2>
+              <ScrollRevealText className="font-display font-bold text-[30px] mb-5 text-balance" text="A new police force needs a command picture, not just officers." />
               <p className="text-ink-dim text-[14.5px] leading-relaxed mb-5">
                 As Nigerian states prepare to stand up their own policing capability, the constraint is command, not
                 headcount. We deploy C4ISR — tactical command, security awareness, and satellite intelligence in one
@@ -203,7 +201,7 @@ export function Home() {
           <div className="grid md:grid-cols-[1fr_1.2fr] gap-14 items-center">
             <Reveal>
               <div className="font-mono text-[10px] tracking-[0.2em] uppercase text-green mb-3">Hindcast-certified</div>
-              <h2 className="font-display font-bold text-[30px] mb-5 text-balance">The Numan flood, September 2022.</h2>
+              <ScrollRevealText className="font-display font-bold text-[30px] mb-5 text-balance" text="The Numan flood, September 2022." />
               <p className="text-ink-dim text-[14.5px] leading-relaxed mb-6">
                 Run back against the actual 2022 event, our reach-monitoring array flagged the Numan flood signature four days before the official warning was issued — while the neighboring 2021 dry season correctly stayed quiet. This is the one claim on this site with a fully reconstructed, dated record behind it.
               </p>
@@ -229,13 +227,11 @@ export function Home() {
         <div className="absolute inset-0 grid-overlay pointer-events-none" />
         <div className="max-w-[1240px] mx-auto px-7 py-24 relative text-center">
           <Reveal>
-            <h2 className="font-display font-bold text-[clamp(26px,4vw,42px)] mb-6 max-w-2xl mx-auto text-balance">
-              Every claim on this site traces to a real, running system.
-            </h2>
+            <ScrollRevealText className="font-display font-bold text-[clamp(26px,4vw,42px)] mb-6 max-w-2xl mx-auto text-balance" text="Every claim on this site traces to a real, running system." />
             <p className="text-ink-dim text-[15px] max-w-xl mx-auto mb-10">
               No self-serve signup, no public pricing. We work through a qualified briefing so the right people see the right depth.
             </p>
-            <VenomButton to="/request-briefing" size="lg">Request a Briefing →</VenomButton>
+            <MagneticButton to="/request-briefing" size="lg">Request a Briefing →</MagneticButton>
           </Reveal>
         </div>
       </section>

@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { PageShell, Reveal, StatCounter, Eyebrow } from './motion'
-import { VenomButton } from './fx'
+import { MagneticButton } from './fx'
 
 export interface PillarStat { value: number; suffix?: string; decimals?: number; label: string }
 export interface PillarCapability { name: string; description: string; proof?: string }
@@ -106,7 +106,7 @@ export function PillarLayout({
             <h2 className="font-display font-semibold text-[24px] text-ink">See this on your own AOI.</h2>
           </Reveal>
           <Reveal delay={0.1}>
-            <VenomButton to="/request-briefing" size="sm">Request a Briefing →</VenomButton>
+            <MagneticButton to="/request-briefing" size="sm">Request a Briefing →</MagneticButton>
           </Reveal>
         </div>
       </section>

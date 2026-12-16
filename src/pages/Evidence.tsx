@@ -2,6 +2,7 @@ import { PageShell, Reveal, Eyebrow } from '../components/motion'
 import { HindcastChart } from '../components/HindcastChart'
 import { LEAD_DAYS } from '../data/numan'
 import { useSeo } from '../lib/seo'
+import { ScrollRevealText } from '../components/fx'
 
 const RULE = [
   ['Surge test', 'Wetted area at least 1.4× the trailing median of passes 10–45 days back — is this reach carrying more water than it was carrying itself, recently?'],
@@ -134,7 +135,7 @@ export function Evidence() {
         <div className="max-w-[1240px] mx-auto px-7 py-20">
           <Reveal>
             <div className="font-mono text-[10px] tracking-[0.2em] uppercase text-ink-faint mb-3">Status by practice</div>
-            <h2 className="font-display font-bold text-[28px] mb-10 max-w-2xl text-balance">Where each practice&apos;s proof stands today.</h2>
+            <ScrollRevealText className="font-display font-bold text-[28px] mb-10 max-w-2xl text-balance" text="Where each practice's proof stands today." />
           </Reveal>
           <div className="grid md:grid-cols-3 gap-px bg-steel border border-steel">
             {[

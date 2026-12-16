@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Reveal } from './motion'
 import { Lightbox } from './Lightbox'
-import { useLiquid } from './fx'
+import { useLiquid, ScrollRevealText } from './fx'
 import deltaOptical from '../assets/delta-optical.webp'
 
 /**
@@ -57,9 +57,7 @@ export function SensorBand() {
             <div className="font-mono text-[10px] tracking-[0.2em] uppercase text-cyan mb-3">
               Optical · Niger Delta
             </div>
-            <h2 className="font-display font-bold text-[clamp(26px,3.6vw,38px)] leading-[1.1] mb-5 text-balance">
-              Count the cloud. That is the whole case for radar.
-            </h2>
+            <ScrollRevealText className="font-display font-bold text-[clamp(26px,3.6vw,38px)] leading-[1.1] mb-5 text-balance" text="Count the cloud. That is the whole case for radar." />
             <p className="text-ink-dim text-[15px] leading-relaxed mb-4">
               This is a real optical pass over the delta. Roughly half the land surface is under cumulus, and the wet
               season — when flooding and pipeline activity both peak — is when that cover is heaviest.

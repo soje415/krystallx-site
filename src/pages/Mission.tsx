@@ -1,5 +1,6 @@
 import { PageShell, Reveal, Eyebrow } from '../components/motion'
 import { useSeo } from '../lib/seo'
+import { ScrollRevealText } from '../components/fx'
 
 const VALUES = [
   {
@@ -41,7 +42,7 @@ export function Mission() {
       <section className="max-w-[1240px] mx-auto px-7 py-24">
         <Reveal>
           <div className="font-mono text-[10px] tracking-[0.2em] uppercase text-ink-faint mb-3">How we operate</div>
-          <h2 className="font-display font-bold text-[30px] mb-14 max-w-2xl text-balance">Three rules that hold across all three practices.</h2>
+          <ScrollRevealText className="font-display font-bold text-[30px] mb-14 max-w-2xl text-balance" text="Three rules that hold across all three practices." />
         </Reveal>
         <div className="grid md:grid-cols-3 gap-px bg-steel border border-steel">
           {VALUES.map((v, i) => (

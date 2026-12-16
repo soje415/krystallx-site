@@ -1,4 +1,5 @@
-// Interaction effects: the venom (goo) button, liquid distortion and 3D
+// Interaction effects: magnetic button, cursor spotlight, scroll reveal,
+// liquid distortion and 3D
 // parallax / tilt. Everything here is pointer-driven decoration, so all of it
 // switches off for prefers-reduced-motion and for touch / coarse pointers —
 // those users get the plain, static version of the same element.
@@ -26,132 +27,141 @@ export function useFx() {
   return fine && !reduced
 }
 
-/** Shared SVG filter definitions. Render once, near the app root. */
-export function FxDefs() {
-  return (
-    <svg aria-hidden="true" width="0" height="0" style={{ position: 'absolute', width: 0, height: 0 }}>
-      <defs>
-        {/* Goo: blur everything together, then snap alpha back to a hard edge.
-            Shapes that overlap in the blur fuse into one liquid body. */}
-        <filter id="venom-goo" x="-50%" y="-50%" width="200%" height="200%" colorInterpolationFilters="sRGB">
-          <feGaussianBlur in="SourceGraphic" stdDeviation="7" result="blur" />
-          <feColorMatrix
-            in="blur"
-            mode="matrix"
-            values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -10"
-          />
-        </filter>
-      </defs>
-    </svg>
-  )
-}
-
 /* ------------------------------------------------------------------ */
-/* VENOM BUTTON                                                        */
+/* MAGNETIC BUTTON                                                     */
 /* ------------------------------------------------------------------ */
 
-// Each blob trails the pointer with its own spring, so together they read as a
-// tendril reaching for the cursor. k > 1 pushes past the edge (the bulge);
-// negative k is the counter-swell on the far side.
-const BLOBS = [
-  { r: 21, k: 1.22, stiffness: 300, damping: 20 },
-  { r: 17, k: 1.0, stiffness: 210, damping: 17 },
-  { r: 14, k: 0.78, stiffness: 150, damping: 15 },
-  { r: 11, k: 0.55, stiffness: 105, damping: 13 },
-  { r: 13, k: -0.32, stiffness: 80, damping: 12 },
-]
-
-function VenomBlob({
-  px, py, active, r, k, stiffness, damping, drip = false,
-}: {
-  px: MotionValue<number>; py: MotionValue<number>; active: MotionValue<number>
-  r: number; k: number; stiffness: number; damping: number; drip?: boolean
-}) {
-  const x = useSpring(0, { stiffness, damping })
-  const y = useSpring(0, { stiffness, damping })
-  useEffect(() => {
-    const update = () => {
-      const on = active.get() > 0
-      if (drip) {
-        // The drip ignores vertical pointer travel and just sags out of the
-        // underside, sliding along with the cursor.
-        x.set(on ? px.get() * 0.35 : 0)
-        y.set(on ? 26 : 0)
-      } else {
-        x.set(on ? px.get() * k : 0)
-        y.set(on ? py.get() * k : 0)
-      }
-    }
-    const a = px.on('change', update)
-    const b = py.on('change', update)
-    const c = active.on('change', update)
-    return () => { a(); b(); c() }
-  }, [px, py, active, x, y, k, drip])
-  return (
-    <motion.span
-      className="absolute left-1/2 top-1/2 rounded-full bg-amber"
-      style={{ width: r * 2, height: r * 2, marginLeft: -r, marginTop: -r, x, y }}
-    />
-  )
-}
-
-const VENOM_SIZE = {
+const BTN_SIZE = {
   md: 'text-[12px] px-7 py-4',
   lg: 'text-[12px] px-8 py-4',
   sm: 'text-[11px] px-6 py-3.5',
 }
 
-export function VenomButton({
-  to, children, size = 'md', className = '',
-}: { to: string; children: ReactNode; size?: keyof typeof VENOM_SIZE; className?: string }) {
+/**
+ * A primary CTA that is pulled toward the pointer. The pull starts a little
+ * outside the button (an invisible capture margin), and the label travels
+ * further than the button body, which reads as depth.
+ */
+export function MagneticButton({
+  to, children, size = 'md', className = '', strength = 0.22,
+}: { to: string; children: ReactNode; size?: keyof typeof BTN_SIZE; className?: string; strength?: number }) {
   const fx = useFx()
-  const ref = useRef<HTMLAnchorElement>(null)
-  const px = useMotionValue(0)
-  const py = useMotionValue(0)
-  const active = useMotionValue(0)
-  const base = `relative isolate inline-flex items-center gap-2 font-mono tracking-wider uppercase text-void ${VENOM_SIZE[size]} ${className}`
+  const ref = useRef<HTMLSpanElement>(null)
+  const spring = { stiffness: 170, damping: 14, mass: 0.35 }
+  const x = useSpring(0, spring)
+  const y = useSpring(0, spring)
+  const lx = useSpring(0, spring)
+  const ly = useSpring(0, spring)
+  const cls = `relative inline-flex items-center gap-2 font-mono tracking-wider uppercase bg-amber text-void hover:bg-amber-glow transition-colors ${BTN_SIZE[size]} ${className}`
 
-  if (!fx) {
-    return (
-      <Link to={to} className={`${base} bg-amber hover:bg-amber-glow transition-colors`}>
-        {children}
-      </Link>
-    )
-  }
+  if (!fx) return <Link to={to} className={cls}>{children}</Link>
 
-  const move = (e: RPointerEvent) => {
-    const rect = ref.current?.getBoundingClientRect()
-    if (!rect) return
-    px.set(e.clientX - (rect.left + rect.width / 2))
-    py.set(e.clientY - (rect.top + rect.height / 2))
-    active.set(1)
-  }
-
+  const reset = () => { x.set(0); y.set(0); lx.set(0); ly.set(0) }
   return (
-    <Link
+    <span
       ref={ref}
-      to={to}
-      className={base}
-      onPointerEnter={move}
-      onPointerMove={move}
-      onPointerLeave={() => { active.set(0); px.set(0); py.set(0) }}
-      onBlur={() => active.set(0)}
+      className="inline-block p-5 -m-5"
+      onPointerMove={(e) => {
+        const r = ref.current?.getBoundingClientRect()
+        if (!r) return
+        const dx = e.clientX - (r.left + r.width / 2)
+        const dy = e.clientY - (r.top + r.height / 2)
+        x.set(dx * strength)
+        y.set(dy * strength)
+        lx.set(dx * strength * 0.45)
+        ly.set(dy * strength * 0.45)
+      }}
+      onPointerLeave={reset}
     >
-      {/* The liquid layer is oversized so tendrils can leave the button's box
-          without being clipped by the filter region. */}
-      <span
-        aria-hidden="true"
-        className="absolute pointer-events-none -z-10"
-        style={{ inset: '-44px -56px', filter: 'url(#venom-goo)' }}
-      >
-        <span className="absolute bg-amber" style={{ inset: '44px 56px' }} />
-        {BLOBS.map((b, i) => (
-          <VenomBlob key={i} px={px} py={py} active={active} {...b} />
-        ))}
-        <VenomBlob px={px} py={py} active={active} r={9} k={0} stiffness={40} damping={9} drip />
-      </span>
-      <span className="relative">{children}</span>
-    </Link>
+      <motion.span className="inline-block" style={{ x, y }}>
+        <Link to={to} className={cls} onBlur={reset}>
+          <motion.span className="inline-flex items-center gap-2" style={{ x: lx, y: ly }}>
+            {children}
+          </motion.span>
+        </Link>
+      </motion.span>
+    </span>
+  )
+}
+
+/* ------------------------------------------------------------------ */
+/* CURSOR SPOTLIGHT                                                    */
+/* ------------------------------------------------------------------ */
+
+/** A soft light that follows the pointer across the whole page. Render once. */
+export function CursorSpotlight() {
+  const fx = useFx()
+  const x = useSpring(-1000, { stiffness: 400, damping: 40, mass: 0.4 })
+  const y = useSpring(-1000, { stiffness: 400, damping: 40, mass: 0.4 })
+  const opacity = useSpring(0, { stiffness: 120, damping: 20 })
+  const bg = useMotionTemplate`radial-gradient(560px circle at ${x}px ${y}px, rgba(43,169,224,0.085), rgba(245,166,35,0.025) 35%, transparent 62%)`
+
+  useEffect(() => {
+    if (!fx) return
+    const move = (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse') return
+      x.set(e.clientX)
+      y.set(e.clientY)
+      opacity.set(1)
+    }
+    const hide = () => opacity.set(0)
+    window.addEventListener('pointermove', move, { passive: true })
+    document.documentElement.addEventListener('mouseleave', hide)
+    return () => {
+      window.removeEventListener('pointermove', move)
+      document.documentElement.removeEventListener('mouseleave', hide)
+    }
+  }, [fx, x, y, opacity])
+
+  if (!fx) return null
+  return (
+    <motion.div
+      aria-hidden="true"
+      className="pointer-events-none fixed inset-0 z-30"
+      style={{ background: bg, opacity, mixBlendMode: 'screen' }}
+    />
+  )
+}
+
+/* ------------------------------------------------------------------ */
+/* SCROLL REVEAL                                                       */
+/* ------------------------------------------------------------------ */
+
+function RevealWord({ word, i, n, progress }: { word: string; i: number; n: number; progress: MotionValue<number> }) {
+  const start = i / n
+  const end = Math.min(1, start + 1.6 / n)
+  const opacity = useTransform(progress, [start, end], [0.14, 1])
+  const y = useTransform(progress, [start, end], [6, 0])
+  return (
+    <motion.span className="inline-block" style={{ opacity, y }}>
+      {word}
+    </motion.span>
+  )
+}
+
+/**
+ * A heading whose words light up in sequence as it scrolls into view, scrubbed
+ * to scroll position (scroll back and they dim again). Reduced motion gets the
+ * plain heading. Not pointer-based, so touch devices get it too.
+ */
+export function ScrollRevealText({
+  text, as = 'h2', className = '',
+}: { text: string; as?: 'h1' | 'h2' | 'h3' | 'p'; className?: string }) {
+  const reduced = useReducedMotion()
+  const ref = useRef<HTMLElement>(null)
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.92', 'start 0.45'] })
+  const Tag = as
+  if (reduced) return <Tag ref={ref as never} className={className}>{text}</Tag>
+  const words = text.split(' ')
+  return (
+    <Tag ref={ref as never} className={className}>
+      {words.map((w, i) => (
+        <span key={i}>
+          <RevealWord word={w} i={i} n={words.length} progress={scrollYProgress} />
+          {i < words.length - 1 ? ' ' : ''}
+        </span>
+      ))}
+    </Tag>
   )
 }
 

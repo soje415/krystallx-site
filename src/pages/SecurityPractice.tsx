@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { PageShell, Reveal, Eyebrow } from '../components/motion'
 import { useSeo } from '../lib/seo'
-import { VenomButton, TiltCard } from '../components/fx'
+import { MagneticButton, TiltCard } from '../components/fx'
 
 const SUB = [
   {
@@ -80,7 +80,7 @@ export function SecurityPractice() {
             <h2 className="font-display font-semibold text-[24px] text-ink">Stand up your command picture.</h2>
           </Reveal>
           <Reveal delay={0.1}>
-            <VenomButton to="/request-briefing" size="sm">Request a Briefing →</VenomButton>
+            <MagneticButton to="/request-briefing" size="sm">Request a Briefing →</MagneticButton>
           </Reveal>
         </div>
       </section>

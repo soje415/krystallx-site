@@ -4,7 +4,7 @@ import { AnimatePresence } from 'framer-motion'
 import { HudBar } from './components/HudBar'
 import { Nav } from './components/Nav'
 import { Footer } from './components/Footer'
-import { FxDefs } from './components/fx'
+import { CursorSpotlight } from './components/fx'
 import { Home } from './pages/Home'
 import { AiIntelligence } from './pages/AiIntelligence'
 import { SecurityPractice } from './pages/SecurityPractice'
@@ -54,7 +54,7 @@ function App() {
   return (
     <BrowserRouter>
       <ScrollToTop />
-      <FxDefs />
+      <CursorSpotlight />
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-[60] focus:bg-amber focus:text-void focus:px-4 focus:py-2 focus:font-mono focus:text-[11px] focus:uppercase focus:tracking-wider"

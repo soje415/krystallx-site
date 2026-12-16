@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { PageShell, Reveal, Eyebrow, StatCounter } from '../components/motion'
 import { useSeo } from '../lib/seo'
-import { VenomButton, TiltCard } from '../components/fx'
+import { MagneticButton, TiltCard } from '../components/fx'
 
 const SUB = [
   {
@@ -89,7 +89,7 @@ export function AiIntelligence() {
             <h2 className="font-display font-semibold text-[24px] text-ink">See this on your own AOI.</h2>
           </Reveal>
           <Reveal delay={0.1}>
-            <VenomButton to="/request-briefing" size="sm">Request a Briefing →</VenomButton>
+            <MagneticButton to="/request-briefing" size="sm">Request a Briefing →</MagneticButton>
           </Reveal>
         </div>
       </section>
