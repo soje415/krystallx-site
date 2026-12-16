@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { PageShell, Reveal, Eyebrow } from '../components/motion'
 import { useSeo } from '../lib/seo'
+import { VenomButton, TiltCard } from '../components/fx'
 
 const SUB = [
   {
@@ -57,7 +58,8 @@ export function SecurityPractice() {
         </Reveal>
         <div className="grid md:grid-cols-2 gap-px bg-steel border border-steel">
           {SUB.map((s, i) => (
-            <Reveal key={s.to} delay={i * 0.07}>
+            <Reveal key={s.to} delay={i * 0.07} className="h-full">
+              <TiltCard>
               <Link to={s.to} className="group block bg-elevated hover:bg-hover transition-colors p-8 h-full relative overflow-hidden">
                 <div className={`absolute top-0 left-0 h-1 w-full ${s.barClass}`} />
                 <h3 className="font-display font-semibold text-[21px] mb-3 text-ink group-hover:text-amber transition-colors">{s.title}</h3>
@@ -66,6 +68,7 @@ export function SecurityPractice() {
                   Explore <span className="group-hover:translate-x-1 transition-transform inline-block">→</span>
                 </span>
               </Link>
+              </TiltCard>
             </Reveal>
           ))}
         </div>
@@ -77,12 +80,7 @@ export function SecurityPractice() {
             <h2 className="font-display font-semibold text-[24px] text-ink">Stand up your command picture.</h2>
           </Reveal>
           <Reveal delay={0.1}>
-            <Link
-              to="/request-briefing"
-              className="inline-flex items-center gap-2 font-mono text-[11px] tracking-wider uppercase bg-amber text-void px-6 py-3.5 hover:bg-amber-glow transition-colors"
-            >
-              Request a Briefing →
-            </Link>
+            <VenomButton to="/request-briefing" size="sm">Request a Briefing →</VenomButton>
           </Reveal>
         </div>
       </section>

@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
-import { Link } from 'react-router-dom'
 import { PageShell, Reveal, StatCounter, Eyebrow } from './motion'
+import { VenomButton } from './fx'
 
 export interface PillarStat { value: number; suffix?: string; decimals?: number; label: string }
 export interface PillarCapability { name: string; description: string; proof?: string }
@@ -106,12 +106,7 @@ export function PillarLayout({
             <h2 className="font-display font-semibold text-[24px] text-ink">See this on your own AOI.</h2>
           </Reveal>
           <Reveal delay={0.1}>
-            <Link
-              to="/request-briefing"
-              className="inline-flex items-center gap-2 font-mono text-[11px] tracking-wider uppercase bg-amber text-void px-6 py-3.5 hover:bg-amber-glow transition-colors"
-            >
-              Request a Briefing →
-            </Link>
+            <VenomButton to="/request-briefing" size="sm">Request a Briefing →</VenomButton>
           </Reveal>
         </div>
       </section>

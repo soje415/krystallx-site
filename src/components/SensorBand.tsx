@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Reveal } from './motion'
 import { Lightbox } from './Lightbox'
+import { useLiquid } from './fx'
 import deltaOptical from '../assets/delta-optical.webp'
 
 /**
@@ -13,14 +14,19 @@ import deltaOptical from '../assets/delta-optical.webp'
  */
 export function SensorBand() {
   const [zoomed, setZoomed] = useState(false)
+  // Moving the pointer across the scene stirs it like water; it settles back
+  // to the untouched image within about a second of the pointer stopping.
+  const liquid = useLiquid('liquid-sensor-band')
 
   return (
-    <section className="relative border-t border-steel overflow-hidden">
+    <section className="relative border-t border-steel overflow-hidden" {...liquid.bind}>
+      {liquid.filter}
       <div className="absolute inset-0">
         <img
+          ref={(el) => { liquid.targetRef.current = el }}
           src={deltaOptical}
           alt="Optical satellite view of the Niger Delta coastline, with scattered cumulus cloud obscuring large areas of the land surface"
-          className="w-full h-full object-cover"
+          className="w-full h-full object-cover scale-[1.06]"
           loading="lazy"
           decoding="async"
         />

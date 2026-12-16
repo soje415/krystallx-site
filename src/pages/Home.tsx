@@ -5,6 +5,7 @@ import { useSeo } from '../lib/seo'
 import { HeroGlobe } from '../components/HeroGlobe'
 import { OrbitTelemetry } from '../components/OrbitTelemetry'
 import { SensorBand } from '../components/SensorBand'
+import { VenomButton, ParallaxScene, ParallaxLayer, ScrollDrift, TiltCard } from '../components/fx'
 
 const PILLARS = [
   {
@@ -44,8 +45,10 @@ export function Home() {
   return (
     <PageShell>
       {/* HERO */}
-      <section className="relative border-b border-steel overflow-hidden">
-        <div className="absolute inset-0 grid-overlay pointer-events-none" />
+      <ParallaxScene className="relative border-b border-steel overflow-hidden">
+        <ParallaxLayer depth={-0.7} className="absolute pointer-events-none" style={{ inset: '-28px' }}>
+          <div className="absolute inset-0 grid-overlay" />
+        </ParallaxLayer>
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-void pointer-events-none" />
         <div className="max-w-[1240px] mx-auto px-7 py-28 md:py-36 relative">
           <div className="grid lg:grid-cols-[1.15fr_0.85fr] gap-12 lg:gap-8 items-center">
@@ -54,6 +57,7 @@ export function Home() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
             >
+              <ParallaxLayer depth={0.35}>
               <Eyebrow>AI Intelligence · Security · Cybersecurity · Nigeria &amp; West Africa</Eyebrow>
               <h1 className="font-display font-bold text-[clamp(38px,6vw,68px)] leading-[1.02] tracking-tight mb-8 text-balance">
                 We see it coming — then help you <em className="text-amber not-italic">act on it</em>, and defend it.
@@ -62,12 +66,7 @@ export function Home() {
                 An AI-driven intelligence, security and cybersecurity consultancy. Satellite and OSINT intelligence, threat and C4ISR security, and offensive-and-defensive cyber — three practices, one standard: every claim traces to a real, running system.
               </p>
               <div className="flex flex-wrap items-center gap-4">
-                <Link
-                  to="/request-briefing"
-                  className="inline-flex items-center gap-2 font-mono text-[12px] tracking-wider uppercase bg-amber text-void px-7 py-4 hover:bg-amber-glow transition-colors"
-                >
-                  Request a Briefing →
-                </Link>
+                <VenomButton to="/request-briefing">Request a Briefing →</VenomButton>
                 <Link
                   to="/evidence"
                   className="inline-flex items-center gap-2 font-mono text-[12px] tracking-wider uppercase border border-steel text-ink-dim px-7 py-4 hover:border-ink-faint hover:text-ink transition-colors"
@@ -75,6 +74,7 @@ export function Home() {
                   See the Evidence
                 </Link>
               </div>
+              </ParallaxLayer>
             </motion.div>
 
             <motion.div
@@ -83,20 +83,25 @@ export function Home() {
               transition={{ duration: 0.9, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
               className="relative max-w-md mx-auto w-full lg:max-w-none"
             >
-              <div className="relative">
-                <HeroGlobe />
-                <div
-                  className="absolute pointer-events-none"
-                  style={{
-                    inset: '-18%',
-                    background:
-                      'radial-gradient(ellipse 45% 45% at 50% 46%, rgba(43,169,224,0.14), transparent 70%)',
-                  }}
-                />
-              </div>
-              <div className="mt-6">
-                <OrbitTelemetry />
-              </div>
+              <ScrollDrift distance={110}>
+                <div className="relative">
+                  <ParallaxLayer depth={-0.9} className="absolute pointer-events-none" style={{ inset: '-18%' }}>
+                    <div
+                      className="absolute inset-0"
+                      style={{
+                        background:
+                          'radial-gradient(ellipse 45% 45% at 50% 46%, rgba(43,169,224,0.14), transparent 70%)',
+                      }}
+                    />
+                  </ParallaxLayer>
+                  <ParallaxLayer depth={1.1} tilt={11}>
+                    <HeroGlobe />
+                  </ParallaxLayer>
+                </div>
+                <ParallaxLayer depth={1.9} tilt={6} className="mt-6">
+                  <OrbitTelemetry />
+                </ParallaxLayer>
+              </ScrollDrift>
             </motion.div>
           </div>
 
@@ -112,7 +117,7 @@ export function Home() {
             <StatCounter value={3} label="Practices" />
           </motion.div>
         </div>
-      </section>
+      </ParallaxScene>
 
       {/* PILLARS */}
       <section className="max-w-[1240px] mx-auto px-7 py-24">
@@ -122,7 +127,8 @@ export function Home() {
         </Reveal>
         <div className="grid md:grid-cols-3 gap-px bg-steel border border-steel">
           {PILLARS.map((p, i) => (
-            <Reveal key={p.to} delay={i * 0.08}>
+            <Reveal key={p.to} delay={i * 0.08} className="h-full">
+              <TiltCard>
               <Link to={p.to} className="group block bg-elevated hover:bg-hover transition-colors p-8 h-full relative overflow-hidden">
                 <div className={`absolute top-0 left-0 h-1 w-full ${p.barClass}`} />
                 <span className="font-mono text-[9.5px] tracking-widest uppercase mb-4 block" style={{ color: p.color }}>{p.tag}</span>
@@ -132,6 +138,7 @@ export function Home() {
                   Explore <span className="group-hover:translate-x-1 transition-transform inline-block">→</span>
                 </span>
               </Link>
+              </TiltCard>
             </Reveal>
           ))}
         </div>
@@ -228,12 +235,7 @@ export function Home() {
             <p className="text-ink-dim text-[15px] max-w-xl mx-auto mb-10">
               No self-serve signup, no public pricing. We work through a qualified briefing so the right people see the right depth.
             </p>
-            <Link
-              to="/request-briefing"
-              className="inline-flex items-center gap-2 font-mono text-[12px] tracking-wider uppercase bg-amber text-void px-8 py-4 hover:bg-amber-glow transition-colors"
-            >
-              Request a Briefing →
-            </Link>
+            <VenomButton to="/request-briefing" size="lg">Request a Briefing →</VenomButton>
           </Reveal>
         </div>
       </section>
