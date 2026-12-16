@@ -29,7 +29,19 @@ async function sendPhoto(token, chatId, cardPath, caption, keyboard) {
   if (keyboard) form.set('reply_markup', JSON.stringify(keyboard))
   form.set('photo', new Blob([readFileSync(cardPath)], { type: 'image/png' }), 'card.png')
 
-  const res = await fetch(`${API}/bot${token}/sendPhoto`, { method: 'POST', body: form })
+  // One retry on a network-level failure. Node reports those as a bare
+  // "fetch failed" with the real reason on err.cause, so surface it.
+  let res
+  for (let attempt = 1; ; attempt++) {
+    try {
+      res = await fetch(`${API}/bot${token}/sendPhoto`, { method: 'POST', body: form })
+      break
+    } catch (e) {
+      const why = e.cause?.code ?? e.cause?.message ?? e.message
+      if (attempt >= 2) throw new Error(`sendPhoto network error after ${attempt} tries: ${why}`)
+      await new Promise((r) => setTimeout(r, 4000))
+    }
+  }
   const json = await res.json()
   if (!json.ok) throw new Error(`sendPhoto: ${json.description}`)
   return json.result

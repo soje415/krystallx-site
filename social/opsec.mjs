@@ -204,9 +204,17 @@ export function opsecCheck(post) {
     'explainer', 'capability', 'context', 'mission', 'proof', 'activity',
     'ai_intelligence',
   ]
-  const eyebrow = (post.card?.eyebrow ?? '').toLowerCase()
+  // A leak looks like the routing code itself ("CONTEXT", "AI_INTELLIGENCE") or
+  // an eyebrow that is nothing but the label. Plain English that happens to use
+  // the word ("State policing context", "Our mission") is not a leak — flagging
+  // it was a false positive that grew once every practice got CONTEXT posts.
+  const rawEyebrow = post.card?.eyebrow ?? ''
   for (const id of PILLAR_IDS) {
-    if (eyebrow.includes(id)) review(`internal pillar label "${id}" leaked into the card eyebrow`)
+    const code = new RegExp(`(?<![A-Za-z0-9_])${id.toUpperCase()}(?![A-Za-z0-9_])`)
+    const asPrefix = new RegExp(`^\\s*${id}\\s*[:·|/–—-]`, 'i') // "Capability: …"
+    if (code.test(rawEyebrow) || asPrefix.test(rawEyebrow) || rawEyebrow.trim().toLowerCase() === id) {
+      review(`internal pillar label "${id}" leaked into the card eyebrow`)
+    }
   }
   if (/krystallx/i.test(post.card?.footright ?? '')) {
     review('footright repeats the wordmark already printed on the card')
