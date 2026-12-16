@@ -1,33 +1,32 @@
 {
-  "caption": "Nigeria's security architecture runs on layers: federal police, state security outfits, local vigilance groups, military where deployed. Each has its own radio net, its own reporting chain, its own picture of what's happening on the ground.\n\nThat fragmentation is public record, not an internal assessment. States moving toward their own policing structures face the same problem the federal layer already has: an incident reported in one channel doesn't automatically reach the commander who needs to act on it. The gap isn't collection. It's the relay between who sees something and who can dispatch against it.\n\nC4ISR for a state force isn't a new fleet of sensors. It's a shared operating picture built on infrastructure the state already runs, feeding alerts into the channels units already use, with every action traceable back to who saw what and when they acted on it.\n\nAccountability starts with a record, not a radio call that nobody logged.",
+  "caption": "Nigeria's policing map is not one force. It's federal police, state security outfits, local vigilante groups and civil defence, often covering the same ground, each running its own radio net and its own log.\n\nThat structure is a matter of public record — state governments have stood up their own outfits precisely because federal patrol density can't cover the terrain. The gap it creates is not coverage. It's command. An incident reported to one net doesn't automatically reach the others, and the agency that can actually respond may be the last to hear.\n\nC4ISR for a state force isn't about adding new hardware on top of that. It's about putting a shared command picture over channels units already use — so a report entered once reaches dispatch across agencies, with a timestamp and an owner, instead of being relayed by phone call and memory.",
   "thread": [
-    "Nigeria's security layers — federal police, state outfits, local groups — each run their own comms net and their own picture of events. That fragmentation is public knowledge, not an internal finding.",
-    "As states stand up their own policing structures, the problem repeats: an incident seen in one channel doesn't reach the commander who can dispatch against it. The gap is the relay, not the sighting.",
-    "C4ISR isn't a new sensor fleet. It's a shared operating picture on infrastructure a state already runs, alerting into channels units already carry.",
-    "Accountability starts with a logged record. Not a radio call nobody wrote down."
+    "Nigeria's policing is not one force. Federal police, state outfits, vigilante groups and civil defence often cover the same ground, each on its own radio net.",
+    "That's public record — states built parallel security outfits because federal patrol density can't reach everywhere. The gap it creates is command, not coverage.",
+    "An incident logged on one net doesn't reach the others by default. The agency that can respond may hear last, or not at all.",
+    "C4ISR for a state force means a shared command picture over infrastructure units already run — one report, one timestamp, every relevant channel.",
+    "Not new hardware. A faster decision cycle for the hardware already deployed."
   ],
   "card": {
-    "eyebrow": "State policing context",
-    "headline": "The gap is the <em>relay</em>, not the sighting",
-    "sub": "Multiple agencies, multiple comms nets, one incident. Shared situational awareness closes the relay gap without new hardware.",
-    "footright": "C4ISR · command picture"
+    "eyebrow": "State policing structure",
+    "headline": "One incident, <em>several</em> radio nets",
+    "sub": "Federal police, state outfits and vigilante groups cover the same ground on separate comms. The gap is command, not coverage.",
+    "footright": "C4ISR / dispatch"
   },
-  "rationale": "Grounds the Security practice in widely known structural facts about Nigeria's fragmented security layers, framing C4ISR as a relay/accountability fix rather than a sensor pitch, with no detection claims.",
+  "rationale": "Names a widely known structural fact about Nigerian state policing to frame the C4ISR pitch, without claiming any detection or engagement — a fresh, factual angle distinct from the recent relay-gap and patrol-roster posts.",
   "pillar": "CONTEXT",
   "practice": "SECURITY",
   "tier": "APPROVE",
   "illustrative": false,
   "cites_detection": false,
-  "generated_at": "2026-12-16T09:30:01.746Z",
+  "generated_at": "2026-12-16T17:51:02.494Z",
   "usage": {
-    "input": 3573,
-    "output": 927
+    "input": 3574,
+    "output": 1010
   },
   "opsec": {
-    "verdict": "REVIEW",
-    "reasons": [
-      "REVIEW: internal pillar label \"context\" leaked into the card eyebrow"
-    ]
+    "verdict": "PASS",
+    "reasons": []
   },
   "effective_tier": "APPROVE"
 }
