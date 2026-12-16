@@ -1,0 +1,30 @@
+{
+  "caption": "Flood season and pipeline theft are not separate problems competing for budget. They compete for the same patrol hours.\n\nWhen river levels rise, ground patrols and response assets shift toward flood-affected communities — evacuation support, levee checks, relief logistics. That is the correct call. But it means fewer boots covering pipeline right-of-way in the same window, often in the same riverine terrain.\n\nThe theft economics do not pause for flood season. If anything, flooded, less-patrolled terrain lowers the operational risk for a tap. Two seasonal pressures, one finite workforce, overlapping geography.\n\nThis is a resourcing fact, not a prediction. Public reporting on both flood response and pipeline vandalism in the Niger Delta and middle belt bears it out year over year.",
+  "thread": [
+    "Flood response and pipeline security draw on the same patrol capacity, in the same terrain, in the same months. That overlap is the problem, not either threat alone.",
+    "When personnel shift to flood relief, right-of-way coverage thins. Theft economics don't take a seasonal break — flooded, under-patrolled ground lowers the operational risk of a tap.",
+    "Not a forecast. A resourcing constraint visible in public reporting on both flood response and pipeline vandalism across the Niger Delta and middle belt, year over year.",
+    "Standing revisit collection doesn't reallocate when ground teams do. It keeps watching the pipeline corridor whether or not a patrol is there that week."
+  ],
+  "card": {
+    "eyebrow": "Flood season",
+    "headline": "Two threats, <em>one</em> patrol roster",
+    "sub": "Flood response and pipeline security draw from the same workforce, in the same terrain, in the same months.",
+    "footright": "Niger Delta / middle belt"
+  },
+  "rationale": "Introduces a genuinely new CONTEXT angle — seasonal resource competition between flood response and pipeline security — without repeating prior dam-timing, theft-math, or supply-chain posts.",
+  "pillar": "CONTEXT",
+  "tier": "APPROVE",
+  "illustrative": false,
+  "cites_detection": false,
+  "generated_at": "2026-12-16T02:51:38.434Z",
+  "usage": {
+    "input": 2786,
+    "output": 879
+  },
+  "opsec": {
+    "verdict": "PASS",
+    "reasons": []
+  },
+  "effective_tier": "APPROVE"
+}
