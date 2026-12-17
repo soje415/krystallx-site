@@ -1,0 +1,31 @@
+{
+  "caption": "Patch volume is not a security metric. A team that closes 200 low-severity findings a month while one internet-facing admin panel sits unpatched has done paperwork, not risk reduction.\n\nPrioritisation starts with exposure, not severity score alone. A critical vulnerability on an isolated internal system behind least-privilege controls is a different risk than a medium one on an authenticated, internet-facing API. CVSS gives you a starting point. It does not know your network.\n\nThe questions that actually matter: is this reachable from outside the perimeter, does it require authentication, is there a known exploit in the wild, and what sits behind it if it's compromised. Answer those four before you touch a patch queue, and the list reorders itself.\n\nA mature vulnerability management program tracks time to remediate on the findings that matter, not count of findings closed. The second number is easy to improve and tells you nothing about blast radius.",
+  "thread": [
+    "Patch volume is not a security metric. Closing 200 low-severity findings while one internet-facing admin panel stays open is paperwork, not risk reduction.",
+    "CVSS score is a starting point, not a verdict. A critical finding on an isolated internal host behind least privilege is not the same risk as a medium one on an authenticated public API.",
+    "Before you queue a patch, ask: is it internet-reachable, does it need authentication, is there a known exploit in the wild, what sits behind it if it falls. That reorders the list fast.",
+    "Track time to remediate on findings that matter. Count of tickets closed is easy to inflate and says nothing about actual exposure."
+  ],
+  "card": {
+    "eyebrow": "Patch prioritisation",
+    "headline": "Volume isn't the <em>metric</em>",
+    "sub": "Exposure, authentication and blast radius decide the order. CVSS alone doesn't know your network.",
+    "footright": "Vulnerability management"
+  },
+  "rationale": "Teaches a concrete, non-pitchy principle (exposure-based prioritisation over patch count) that CISOs recognise and value, with no claims about engagements or findings.",
+  "pillar": "EXPLAINER",
+  "practice": "CYBERSECURITY",
+  "tier": "APPROVE",
+  "illustrative": false,
+  "cites_detection": false,
+  "generated_at": "2026-12-17T14:03:06.705Z",
+  "usage": {
+    "input": 3665,
+    "output": 723
+  },
+  "opsec": {
+    "verdict": "PASS",
+    "reasons": []
+  },
+  "effective_tier": "APPROVE"
+}
