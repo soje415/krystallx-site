@@ -1,0 +1,31 @@
+{
+  "caption": "One standard, three practices. AI Intelligence, Security, and Cybersecurity run on different tools and serve different readers, but every finding we hand over has to trace back to a real, running system — not a slide, not a projection.\n\nThat standard works both ways. If an imagery pass shows a change, we say what the pass shows and no more — attribution is a human call. If a penetration test finds a hole, it's scoped against written rules of engagement, not a blanket licence to poke at whatever looks interesting. Sensitive collection runs under warrant, not under convenience.\n\nWe name our limits as plainly as our findings. A coverage gap is a coverage gap. A test that was out of scope stays out of scope. An analyst who can't verify something says so instead of rounding it up to a conclusion.\n\nThat discipline is slower than a confident guess. It's also the only version of this work a decision-maker can act on without checking it twice.",
+  "thread": [
+    "One standard across three practices: AI Intelligence, Security, Cybersecurity. Different tools, different readers, same rule — every finding traces to a real, running system. Not a projection, not a deck.",
+    "Sensitive collection runs under warrant. Every penetration test runs under written rules of engagement and a defined scope. Authority isn't assumed, it's documented before the work starts.",
+    "We name our limits in the same sentence as our findings. A coverage gap gets called a coverage gap. Attribution is a human call, not an automated one. Confidence is stated as confirmed, assessed, or unknown — never blurred.",
+    "Slower than a confident guess. Also the only version a commander, a CISO, or a risk committee can act on without checking it twice."
+  ],
+  "card": {
+    "eyebrow": "How we hold the line",
+    "headline": "Every claim traces to a <em>system</em>",
+    "sub": "Warrants for sensitive collection. Written authorisation for every test. Limits stated as plainly as findings.",
+    "footright": "Firm-wide standard"
+  },
+  "rationale": "A mission post that positions the firm's credibility discipline — evidence, authorisation, honest limits — without boasting or repeating prior angles.",
+  "pillar": "MISSION",
+  "practice": "FIRM",
+  "tier": "AUTO",
+  "illustrative": false,
+  "cites_detection": false,
+  "generated_at": "2026-12-18T13:42:40.029Z",
+  "usage": {
+    "input": 3493,
+    "output": 766
+  },
+  "opsec": {
+    "verdict": "PASS",
+    "reasons": []
+  },
+  "effective_tier": "AUTO"
+}
