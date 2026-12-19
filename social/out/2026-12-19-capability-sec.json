@@ -1,0 +1,31 @@
+{
+  "caption": "A command picture is only useful if every unit that needs it can see the same one, at the same time, on the radio or app they already carry.\n\nC4ISR here means fusing reports, alerts and standing collection into one picture, then pushing it into the channels a state's units already use — radio nets, dispatch consoles, whatever exists. We are not asking a command to adopt new hardware or a new frequency. We are asking it to see what its own units already know, in one place, with a timestamp.\n\nThe honest limit: the picture is only as current as its last update, and it does not dispatch anyone. A commander still decides who moves, when, and with what authority. What the system does is remove the lag and the guesswork between an alert landing on one desk and the units who need it hearing about it.",
+  "thread": [
+    "A command picture is only useful if every unit sees the same one, on the channel they already carry. That's the job.",
+    "C4ISR work here: fuse reports and standing collection into one picture, push alerts into radio nets and dispatch consoles a state already runs. No new hardware, no new frequency.",
+    "Honest limit — the picture is only as current as its last update. It does not dispatch anyone. A commander still decides who moves and when.",
+    "What it removes is lag — the gap between an alert landing on one desk and the units who need it hearing about it."
+  ],
+  "card": {
+    "eyebrow": "Shared situational awareness",
+    "headline": "One picture, every <em>unit</em>, same channel",
+    "sub": "C4ISR fuses reports and alerts into a command picture, pushed through comms a state already runs. It informs the decision — it does not make it.",
+    "footright": "Command & control"
+  },
+  "rationale": "Explains the C4ISR/command-picture capability concretely (fusion + existing channels) while drawing a clean, credible limit — it informs but never dispatches or decides — without overlapping prior angles on collection, triage, or coverage ratios.",
+  "pillar": "CAPABILITY",
+  "practice": "SECURITY",
+  "tier": "APPROVE",
+  "illustrative": false,
+  "cites_detection": false,
+  "generated_at": "2026-12-19T13:00:10.648Z",
+  "usage": {
+    "input": 3542,
+    "output": 832
+  },
+  "opsec": {
+    "verdict": "PASS",
+    "reasons": []
+  },
+  "effective_tier": "APPROVE"
+}
