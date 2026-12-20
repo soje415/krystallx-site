@@ -1,0 +1,31 @@
+{
+  "caption": "The collection plan runs on a cycle, not a caseload. Multiple areas of interest are tasked and revisited on a standing schedule — floodplains, pipeline corridors, coastal approaches — whether or not anything is happening in any one of them that week.\n\nEvery pass gets triaged against baseline before an analyst ever opens the file. That is what lets a small team keep pace with a country-sized area of interest: the machine narrows the queue, the analyst still makes every call.\n\nScale here means passes per week across dozens of sites, not headcount growing to match them.",
+  "thread": [
+    "The collection plan runs on a cycle, not a caseload. Multiple areas of interest, tasked and revisited on a standing schedule, regardless of what's in the news that week.",
+    "Floodplains, pipeline corridors, coastal approaches — same cadence, same triage, running in parallel. The schedule doesn't scale down because one area goes quiet.",
+    "Every pass is screened against baseline before an analyst opens the file. That's what keeps a small team ahead of a country-sized area of interest.",
+    "Scale is passes per week across dozens of sites. Not headcount growing to match them."
+  ],
+  "card": {
+    "eyebrow": "Standing collection",
+    "headline": "A cycle, not a <em>caseload</em>",
+    "sub": "Multiple areas of interest, tasked and revisited on a fixed schedule — independent of headlines or headcount.",
+    "footright": "Collection cadence"
+  },
+  "rationale": "Communicates operational scale and AI-assisted throughput without disclosing any specific site, date, or finding.",
+  "pillar": "ACTIVITY",
+  "practice": "AI_INTELLIGENCE",
+  "tier": "DRAFT",
+  "illustrative": false,
+  "cites_detection": false,
+  "generated_at": "2026-12-20T13:07:19.035Z",
+  "usage": {
+    "input": 3564,
+    "output": 678
+  },
+  "opsec": {
+    "verdict": "PASS",
+    "reasons": []
+  },
+  "effective_tier": "DRAFT"
+}
