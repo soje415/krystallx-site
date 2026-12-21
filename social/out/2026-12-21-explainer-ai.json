@@ -1,0 +1,31 @@
+{
+  "caption": "Cloud cover is the first filter on any imagery tasking plan, and it beats optical sensors more often than most planning assumes. Optical imagery needs a clear line of sight. During flood season and the rainy months generally, that line of sight often isn't there over the area of interest.\n\nSynthetic-aperture radar solves this by sending its own signal down and reading the return. It does not wait for sunlight or clear sky, so it can image a flooded reach or a pipeline corridor on schedule regardless of weather. The trade is resolution and texture — radar return takes more work to interpret than a clean optical frame, and that interpretation is where a trained analyst earns the pass.\n\nThe right answer for a given area of interest depends on what you're watching for. Structural change over weeks favours optical. Water extent during the exact weeks when cloud is heaviest favours radar. A collection plan that only uses one leaves a seasonal coverage gap it never has to admit to.",
+  "thread": [
+    "Cloud cover beats optical satellite imagery more than most people assume. If there's no clear sky, there's no optical frame. That's most of the rainy season over West Africa.",
+    "Synthetic-aperture radar sends its own signal and reads the return. It doesn't need sunlight or clear sky. It can image a flooded reach on schedule through cloud that would blank an optical sensor.",
+    "Trade-off: radar return takes more interpretation than a clean optical image. That's analyst work, not automatic.",
+    "A collection plan that leans on optical alone has a built-in seasonal blind spot, right when flood risk is highest."
+  ],
+  "card": {
+    "eyebrow": "Why radar sees through cloud",
+    "headline": "No <em>sunlight</em> required",
+    "sub": "Optical imagery needs clear sky. Synthetic-aperture radar sends its own signal and reads the return — cloud cover doesn't stop the pass.",
+    "footright": "Synthetic-aperture radar"
+  },
+  "rationale": "Teaches a concrete, non-obvious sensing fact (SAR vs optical cloud penetration) that hasn't appeared in recent posts, with no pitch and no overclaiming.",
+  "pillar": "EXPLAINER",
+  "practice": "AI_INTELLIGENCE",
+  "tier": "AUTO",
+  "illustrative": false,
+  "cites_detection": false,
+  "generated_at": "2026-12-21T16:43:57.257Z",
+  "usage": {
+    "input": 3564,
+    "output": 914
+  },
+  "opsec": {
+    "verdict": "PASS",
+    "reasons": []
+  },
+  "effective_tier": "AUTO"
+}
