@@ -1,0 +1,31 @@
+{
+  "caption": "External attack surface mapping answers one question: what does the internet already know about you. Forgotten subdomains, exposed admin panels, stale cloud storage, old staging servers still answering requests — these accumulate faster than most teams track them, especially across mergers, contractor access and shadow IT.\n\nAI-assisted scanning covers the ground at scale: enumerate assets, flag what's reachable, correlate against known exposure classes. An analyst reviews every flagged asset before it goes on a report. The tool finds candidates. A person decides what matters.\n\nThe honest limit: this maps what's exposed from outside, not what's exploitable, and not what's reachable once an attacker is already inside your network. External surface is the front door. It is not the floor plan.",
+  "thread": [
+    "External attack surface mapping finds what the internet already knows about your organisation: forgotten subdomains, open admin panels, stale cloud storage, old staging boxes still answering.",
+    "AI-assisted scanning does the enumeration at scale. An analyst reviews every flagged asset before it reaches a report. The scan finds candidates. A person calls the finding.",
+    "Honest limit: this is external visibility, not an exploitability test, and not a map of what's reachable once someone is already inside the network. The front door isn't the floor plan.",
+    "Patch the exposed admin panel. Don't assume it tells you the state of the internal network."
+  ],
+  "card": {
+    "eyebrow": "Attack surface basics",
+    "headline": "The front door, not the <em>floor plan</em>",
+    "sub": "External scanning finds exposed assets at scale. It does not show what's reachable once someone is already inside.",
+    "footright": "External exposure"
+  },
+  "rationale": "Introduces a core cyber capability (attack surface management) with a clear, distinct honest-limit angle not covered in prior posts, written for a CISO audience without implying any engagement or exploit detail.",
+  "pillar": "CAPABILITY",
+  "practice": "CYBERSECURITY",
+  "tier": "APPROVE",
+  "illustrative": false,
+  "cites_detection": false,
+  "generated_at": "2026-12-22T14:51:45.318Z",
+  "usage": {
+    "input": 3661,
+    "output": 786
+  },
+  "opsec": {
+    "verdict": "PASS",
+    "reasons": []
+  },
+  "effective_tier": "APPROVE"
+}
