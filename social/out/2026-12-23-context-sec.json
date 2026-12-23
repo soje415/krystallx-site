@@ -1,0 +1,31 @@
+{
+  "caption": "Nigeria's policing is already decentralising, formal legislation or not. The South-West runs Amotekun. The North has vigilante and forest guard outfits. States are standing up their own security structures years ahead of any constitutional amendment on state police.\n\nThat shift creates a command problem before it creates a capability one. Each outfit has its own chain, its own radio net, its own reporting habit. None of that is wrong — it's how security has actually scaled in a federation this size. But a state adviser trying to see the whole picture is stitching it together from separate briefings, after the fact.\n\nC4ISR doesn't replace any of these outfits or their chains of command. It gives a state a shared operating picture across them — one view, built from what each unit already reports, on channels they already use. The debate over state policing is constitutional. The need for a command picture is operational, and it's already here.",
+  "thread": [
+    "Nigeria's policing is decentralising ahead of any law that makes it official. Amotekun in the South-West, vigilante and forest guard outfits in the North. States are building their own security structures now.",
+    "Each outfit has its own chain, its own radio net, its own way of reporting up. That's not dysfunction — it's how security has scaled in a federation this size. But it means no single view of what's happening across a state.",
+    "C4ISR doesn't replace those chains. It fuses what each unit already reports into one picture, pushed through comms a state already runs.",
+    "The constitutional debate over state police is a separate question. The need for a shared command picture is operational, and states need it now, regardless of how that debate ends."
+  ],
+  "card": {
+    "eyebrow": "State security architecture",
+    "headline": "Decentralised <em>already</em>, before the law catches up",
+    "sub": "Amotekun, vigilante outfits, forest guards — states are building security structures ahead of legislation. The gap is a shared command picture, not more chains of command.",
+    "footright": "C4ISR / state policing"
+  },
+  "rationale": "Grounds the Security practice in a live, widely-known public policy context (state policing devolution in Nigeria) without touching identity, SIGINT, or repeating prior command-picture angles.",
+  "pillar": "CONTEXT",
+  "practice": "SECURITY",
+  "tier": "APPROVE",
+  "illustrative": false,
+  "cites_detection": false,
+  "generated_at": "2026-12-23T14:43:15.197Z",
+  "usage": {
+    "input": 3548,
+    "output": 961
+  },
+  "opsec": {
+    "verdict": "PASS",
+    "reasons": []
+  },
+  "effective_tier": "APPROVE"
+}
