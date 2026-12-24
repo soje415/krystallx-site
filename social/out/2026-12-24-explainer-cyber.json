@@ -1,0 +1,31 @@
+{
+  "caption": "A phishing simulation that ends at the click report teaches nothing. The number everyone quotes — percentage who clicked — tells you who failed a test. It does not tell you who would have reported the email, who would have called the sender to check, or who simply deleted it without thinking twice. All three outcomes get lumped into one pass rate, and the lesson gets lost.\n\nDone properly, a simulation has scope and consent agreed with HR and legal before the first email goes out, a debrief for everyone who clicked — not a name on a list sent to their manager — and a second round months later to see if the coaching held. Skip any of those three and the drill either exposes the firm to grievance risk or trains staff to distrust every internal email, including the real ones from IT.\n\nThe point of the exercise is detection and response at the human layer — faster reporting, fewer unreported clicks, better escalation. A single click-rate number dressed up as a security metric usually means none of that was measured.",
+  "thread": [
+    "A phishing drill's click-rate is the least useful number it produces. It tells you who clicked. It doesn't tell you who reported it, who called to check, or who just deleted it.",
+    "Run it without consent from HR and legal first, and you've built a grievance risk, not a security programme. Scope and rules of engagement apply to social engineering too.",
+    "The debrief matters more than the test. Coaching the people who clicked — not naming them to a manager — is what changes behaviour before the next real email lands.",
+    "Do it once and you have a baseline. Do it again in a few months and you have evidence the training held, or didn't. One round is a stunt, not a programme."
+  ],
+  "card": {
+    "eyebrow": "Phishing drills",
+    "headline": "The click rate is the <em>least</em> useful number",
+    "sub": "Scope, consent, and a debrief that coaches instead of names — without all three, a phishing drill measures nothing.",
+    "footright": "Social engineering"
+  },
+  "rationale": "Teaches a concrete, under-covered principle (consent and follow-up in phishing simulations) distinct from prior posts, with no engagement claims.",
+  "pillar": "EXPLAINER",
+  "practice": "CYBERSECURITY",
+  "tier": "APPROVE",
+  "illustrative": false,
+  "cites_detection": false,
+  "generated_at": "2026-12-24T14:43:16.289Z",
+  "usage": {
+    "input": 3663,
+    "output": 884
+  },
+  "opsec": {
+    "verdict": "PASS",
+    "reasons": []
+  },
+  "effective_tier": "APPROVE"
+}
