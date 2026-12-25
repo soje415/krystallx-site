@@ -1,0 +1,31 @@
+{
+  "caption": "Three practices, one standard. AI Intelligence, Security and Cybersecurity run on different infrastructure and answer to different clients, but every one of them is held to the same test: does the claim trace to a running system, and can we show our work.\n\nThat means warrants for sensitive collection, not assumed access. Written authorisation and defined scope for every security test, not implied permission. A stated limit — what the sensor can't see, what the scan didn't reach, what the picture doesn't resolve — printed next to every finding, not left out of the brief.\n\nWe built it this way because assertion is cheap and a decision-maker pays for it later. The firm's job is to make sure what we hand over has already been checked against what actually happened, not just what the model predicted.",
+  "thread": [
+    "Three practices. One standard. AI Intelligence, Security and Cybersecurity answer to different clients, but every claim has to trace to a real, running system — not a model output taken on faith.",
+    "Warrants for sensitive collection. Written authorisation and scope for every security test. No implied access, no assumed permission — the paperwork exists before the work starts.",
+    "A stated limit on every brief: what the sensor didn't catch, what the scan couldn't reach, what the picture can't resolve. Named plainly, next to the finding, not buried.",
+    "Assertion is cheap. A decision-maker pays for it months later. The standard exists so they don't have to."
+  ],
+  "card": {
+    "eyebrow": "How the firm works",
+    "headline": "One standard, <em>three</em> practices",
+    "sub": "Warrants for sensitive collection. Written authorisation for every test. Limits stated as plainly as findings.",
+    "footright": "Firm-wide standard"
+  },
+  "rationale": "Positions the firm's governance discipline as the unifying thread across all three practices without repeating the exact framing or phrasing of the recent 'traces to a system' post.",
+  "pillar": "MISSION",
+  "practice": "FIRM",
+  "tier": "AUTO",
+  "illustrative": false,
+  "cites_detection": false,
+  "generated_at": "2026-12-25T14:36:28.644Z",
+  "usage": {
+    "input": 3507,
+    "output": 983
+  },
+  "opsec": {
+    "verdict": "PASS",
+    "reasons": []
+  },
+  "effective_tier": "AUTO"
+}
