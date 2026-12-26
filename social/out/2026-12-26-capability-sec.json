@@ -1,0 +1,31 @@
+{
+  "caption": "A command picture only helps if someone closes the loop. C4ISR built for state policing logs every report, every alert, every dispatch — and every gap between them. When a flagged incident sits untouched for forty minutes, that's visible. When a unit responds in six, that's visible too.\n\nThis is not a new sensor network. It runs on radio nets, phones and comms channels a state already operates — fused into one timeline, with a record of who saw what, and when. The accountability is the point: a commander can see where the decision cycle stalled, not just where the incident happened.\n\nThe honest limit: the system shows the gap. It does not close it. No alerting layer makes a unit faster, better staffed, or better led. That part stays entirely human.",
+  "thread": [
+    "A command picture only works if someone closes the loop. C4ISR for state policing logs every report, alert and dispatch — and every gap between them.",
+    "Runs on the comms a state already has. No new hardware, no new network. It fuses what's already being reported into one timeline, with a record of who acted and when.",
+    "A flagged incident sitting unactioned for forty minutes is now visible to command. So is a six-minute response. That's the accountability layer most units don't have today.",
+    "Honest limit: the system shows the gap in the decision cycle. It does not close it. Dispatch speed, staffing, leadership — that stays entirely human."
+  ],
+  "card": {
+    "eyebrow": "Dispatch and accountability",
+    "headline": "It shows the <em>gap</em>, not the fix",
+    "sub": "C4ISR logs every report, alert and dispatch into one timeline. It reveals where the decision cycle stalled — it does not speed up the unit.",
+    "footright": "C4ISR / state policing"
+  },
+  "rationale": "Introduces a distinct capability angle — accountability and decision-cycle visibility — with a hard, credible limit, without repeating the prior 'one picture' or comms-fusion posts.",
+  "pillar": "CAPABILITY",
+  "practice": "SECURITY",
+  "tier": "APPROVE",
+  "illustrative": false,
+  "cites_detection": false,
+  "generated_at": "2026-12-26T14:00:30.130Z",
+  "usage": {
+    "input": 3557,
+    "output": 920
+  },
+  "opsec": {
+    "verdict": "PASS",
+    "reasons": []
+  },
+  "effective_tier": "APPROVE"
+}
