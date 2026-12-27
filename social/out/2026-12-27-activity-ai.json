@@ -1,0 +1,31 @@
+{
+  "caption": "Operating tempo, this quarter: multiple areas of interest held on a standing collection plan, each revisited on a fixed radar and optical schedule, rain or shine.\n\nThe volume of imagery coming off those passes is not reviewed frame by frame. Automated change detection flags what moved, what appeared, what disappeared since the last revisit. That cuts the pile from thousands of frames to a short list.\n\nEvery item on that short list goes to a human analyst before it becomes a call. The system's job is triage. The analyst's job is the decision. We do not publish counts, cadence or locations — that detail is the product, not the marketing.",
+  "thread": [
+    "Operating tempo, this quarter: multiple areas of interest, each held on a standing collection plan, each revisited on a fixed schedule — radar and optical, rain or shine.",
+    "The imagery volume off those passes is not reviewed frame by frame. Automated change detection cuts thousands of frames down to a short list of what moved, appeared, or vanished since the last pass.",
+    "Every item on that short list goes to a human analyst before it becomes a call. Triage is the system's job. The decision is the analyst's.",
+    "We don't publish counts, cadence, or coordinates. That detail is the product, not the marketing."
+  ],
+  "card": {
+    "eyebrow": "Operating tempo",
+    "headline": "Thousands of frames, one short <em>list</em>",
+    "sub": "Multiple areas of interest, revisited on a fixed schedule. Change detection narrows the pile. A human analyst owns what's left.",
+    "footright": "AI Intelligence"
+  },
+  "rationale": "Conveys real scale and discipline of the collection cycle without naming any location, client, or specific detection — reinforcing credibility through process rather than proof points.",
+  "pillar": "ACTIVITY",
+  "practice": "AI_INTELLIGENCE",
+  "tier": "DRAFT",
+  "illustrative": false,
+  "cites_detection": false,
+  "generated_at": "2026-12-27T14:18:35.456Z",
+  "usage": {
+    "input": 3579,
+    "output": 727
+  },
+  "opsec": {
+    "verdict": "PASS",
+    "reasons": []
+  },
+  "effective_tier": "DRAFT"
+}
