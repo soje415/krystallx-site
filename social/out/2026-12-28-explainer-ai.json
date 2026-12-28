@@ -1,0 +1,31 @@
+{
+  "caption": "Resolution tells you what something is. Revisit tells you when it changed. Most people buying satellite coverage ask only the first question.\n\nA high-resolution pass that happens once a month will show you a pipeline valve in sharp detail — on the one day it photographed it. A lower-resolution pass every three days will show you the valve changing state, even if the image is blurrier. For flood onset, encampment growth, or vessel movement, the second number matters more than the first.\n\nThere is no setup that gives you both for free. Tighter revisit usually means trading resolution, widening the swath, or paying for more tasking. The collection plan has to state which trade-off was made and why, before the imagery arrives — not after someone asks why a change was missed between passes.\n\nAssessed: for slow-building events like river rise or informal settlement growth, cadence beats sharpness. Confirmed: no single sensor schedule covers every threat class at once. Unknown until stated in the plan: what happens in the gap between revisits.",
+  "thread": [
+    "Resolution tells you what something is. Revisit tells you when it changed. Buyers usually ask only the first question.",
+    "A sharp image once a month misses a valve changing state. A blurrier image every three days catches it. For flood onset or encampment growth, cadence beats detail.",
+    "No sensor setup gives you both for free. Tighter revisit trades against resolution, swath, or tasking cost. The collection plan should state that trade-off before the imagery lands.",
+    "Confirmed: no single schedule covers every threat class. Unknown until it's written down: what happens in the gap between passes."
+  ],
+  "card": {
+    "eyebrow": "Collection basics",
+    "headline": "Sharp once, or <em>often</em>",
+    "sub": "Resolution shows what something is. Revisit shows when it changed. A collection plan has to choose, and say so.",
+    "footright": "Tasking & revisit cadence"
+  },
+  "rationale": "Teaches a real, non-obvious trade-off in satellite tasking that no prior post has covered, with honest limits stated.",
+  "pillar": "EXPLAINER",
+  "practice": "AI_INTELLIGENCE",
+  "tier": "AUTO",
+  "illustrative": false,
+  "cites_detection": false,
+  "generated_at": "2026-12-28T17:36:03.318Z",
+  "usage": {
+    "input": 3578,
+    "output": 821
+  },
+  "opsec": {
+    "verdict": "PASS",
+    "reasons": []
+  },
+  "effective_tier": "AUTO"
+}
