@@ -1,0 +1,31 @@
+{
+  "caption": "AI-assisted triage sorts volume into signal. A scan across a mid-size enterprise can return thousands of findings in a week. Most are noise — duplicates across assets, low-severity items with no path to anything that matters. Correlation engines cluster repeats, match CVEs to exposed services, and flag the subset with a plausible path to a sensitive asset. That turns a week of manual review into a shortlist an analyst can act on the same day.\n\nThe limit sits right where the shortlist ends. The system does not know which server runs payroll, which API feeds a partner bank, or which finding sits next to a compliance deadline. It ranks by exploitability signal, not business context. A human analyst has to take that shortlist and reorder it against what the organisation actually depends on — then confirm exploitability in that specific environment before anyone schedules a fix.\n\nAI narrows the pile. It does not decide what matters most to you. That call stays with the risk owner who understands what a breach would actually cost.",
+  "thread": [
+    "AI-assisted triage sorts volume into signal. Thousands of findings from a scan, most noise. Correlation clusters duplicates and flags the subset with a plausible path to a sensitive asset. A week of manual review becomes a same-day shortlist.",
+    "The limit: the system doesn't know which server runs payroll or which API feeds a partner. It ranks by exploitability signal, not business context.",
+    "A human analyst has to reorder that shortlist against what the organisation depends on, then confirm exploitability in that environment before scheduling fixes.",
+    "Triage narrows the pile. It doesn't decide what matters most. That call stays with the risk owner."
+  ],
+  "card": {
+    "eyebrow": "Vulnerability triage",
+    "headline": "Narrows the pile, not the <em>decision</em>",
+    "sub": "Correlation flags exploitable paths at scale. It doesn't know which server runs payroll. A human reorders the list before anyone patches.",
+    "footright": "Vulnerability management"
+  },
+  "rationale": "Explains a concrete AI-assisted capability (triage/correlation) with a sharp, specific limit distinct from prior posts about CVSS scoring and external scanning.",
+  "pillar": "CAPABILITY",
+  "practice": "CYBERSECURITY",
+  "tier": "APPROVE",
+  "illustrative": false,
+  "cites_detection": false,
+  "generated_at": "2026-12-29T15:40:36.990Z",
+  "usage": {
+    "input": 3667,
+    "output": 982
+  },
+  "opsec": {
+    "verdict": "PASS",
+    "reasons": []
+  },
+  "effective_tier": "APPROVE"
+}
