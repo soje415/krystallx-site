@@ -1,0 +1,31 @@
+{
+  "caption": "A kidnapping, a pipeline breach, a communal clash — in much of Nigeria, that single incident gets reported five times, to five different commands, over five different channels. Police on one frequency. Military on another. Civil defence, state vigilante outfits, local forest guards each running their own log, often on paper or a phone chain.\n\nNone of that is a secret. It is the public structure of policing across the country and much of West Africa: federal, state and community layers built up over decades, each with its own chain, none required to talk to the others in real time.\n\nThe cost isn't lack of manpower. It's that the units closest to an incident are often the last to know another unit is already there — or that no one is.",
+  "thread": [
+    "A kidnapping, a pipeline breach, a communal clash — reported five times, to five commands, on five channels. Police. Military. Civil defence. State vigilante outfits. Local guards. None required to share a log in real time.",
+    "This isn't a gap in any one agency. It's the layered structure of policing across Nigeria and much of West Africa — federal, state, community — built up in parallel, not wired together.",
+    "The cost shows up at the point of dispatch. Units closest to an incident are often the last to know another unit is already on scene — or that no one is.",
+    "#SecurityNigeria #C4ISR"
+  ],
+  "card": {
+    "eyebrow": "Multi-agency response",
+    "headline": "One incident, <em>five</em> separate radios",
+    "sub": "Police, military, civil defence and vigilante outfits often respond to the same incident on channels that never meet.",
+    "footright": "Command and control"
+  },
+  "rationale": "Grounds the practice in a widely understood structural fact about Nigerian/West African policing — fragmented multi-agency response — without claiming any detection, test or capability of our own.",
+  "pillar": "CONTEXT",
+  "practice": "SECURITY",
+  "tier": "APPROVE",
+  "illustrative": false,
+  "cites_detection": false,
+  "generated_at": "2026-12-30T14:56:37.074Z",
+  "usage": {
+    "input": 3583,
+    "output": 1288
+  },
+  "opsec": {
+    "verdict": "PASS",
+    "reasons": []
+  },
+  "effective_tier": "APPROVE"
+}
