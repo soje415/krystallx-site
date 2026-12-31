@@ -1,0 +1,31 @@
+{
+  "caption": "Most breaches are not a clever exploit. They are one compromised credential walking into a flat network.\n\nLeast privilege limits what that credential can reach. Blast radius is what's left exposed once it's used anyway — the servers, the data stores, the accounts that one login should never have touched. Good defensive design assumes compromise and shrinks the damage, instead of betting everything on the perimeter holding.\n\nA red team engagement tests this directly: not just can we get in, but once in, how far can we go on a single set of credentials. The answer tells a CISO more than any scan.",
+  "thread": [
+    "Most breaches aren't a clever exploit. They're one compromised credential walking into a flat network.",
+    "Least privilege limits what that credential can reach. Blast radius is what's left exposed once it's used anyway.",
+    "Good design assumes compromise and shrinks the damage. It doesn't bet everything on the perimeter holding.",
+    "A red team test checks this directly — not just can we get in, but how far on one login once we are."
+  ],
+  "card": {
+    "eyebrow": "Access design",
+    "headline": "Assume the breach, limit the <em>reach</em>",
+    "sub": "Least privilege shrinks blast radius. The perimeter was never the only line.",
+    "footright": "Access control"
+  },
+  "rationale": "Teaches a core defensive principle (least privilege / blast radius) distinct from prior posts on scanning, phishing consent, and patch prioritisation, without implying any specific engagement.",
+  "pillar": "EXPLAINER",
+  "practice": "CYBERSECURITY",
+  "tier": "APPROVE",
+  "illustrative": false,
+  "cites_detection": false,
+  "generated_at": "2026-12-31T15:09:11.662Z",
+  "usage": {
+    "input": 3678,
+    "output": 794
+  },
+  "opsec": {
+    "verdict": "PASS",
+    "reasons": []
+  },
+  "effective_tier": "APPROVE"
+}
