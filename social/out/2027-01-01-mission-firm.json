@@ -1,0 +1,31 @@
+{
+  "caption": "A claim is only as good as what it traces back to. At KrystallX Shield, every figure in a brief maps to something running: a tasked sensor, a live feed, a signed authorisation. If we can't point to the system that produced it, it doesn't go in the brief.\n\nThat discipline applies across all three practices. AI Intelligence collection operates under warrant where the target or method requires one. Every cybersecurity test runs against written rules of engagement, agreed scope, and a named point of contact who can call it off. Security assessments state what the data shows and what it doesn't, in the same paragraph.\n\nThe honest version of this work includes its own gaps. A revisit schedule that misses a window. An external scan that can't see what's reachable once someone's inside. We say so, because the brief that hides its blind spots gets someone killed or gets someone fired. Either way, it stops being useful the first time it's wrong.\n\nOne firm, three practices, one standard: if it isn't traceable, it isn't in the report.",
+  "thread": [
+    "A claim that can't be traced to a live system doesn't belong in a brief. That's the rule across all three KrystallX Shield practices.",
+    "AI Intelligence collection runs under warrant where the method requires it. Cybersecurity tests run under written rules of engagement, agreed scope, a named authority to call it off.",
+    "Security briefs state what the data shows and what it doesn't, in the same breath. No findings without the limits attached.",
+    "A brief that hides its gaps gets someone killed or gets someone fired. We'd rather be the one that says what it can't see."
+  ],
+  "card": {
+    "eyebrow": "How we work",
+    "headline": "Traceable, not <em>impressive</em>",
+    "sub": "Every figure we brief maps to a running system, a warrant, or a signed authorisation. If it can't be traced, it isn't in the report.",
+    "footright": "Firm-wide standard"
+  },
+  "rationale": "Establishes the firm's credibility standard through concrete accountability mechanisms (warrants, ROE, stated limits) rather than boastful language, differentiated from the prior 'one standard, three practices' post by focusing on traceability as the operating principle.",
+  "pillar": "MISSION",
+  "practice": "FIRM",
+  "tier": "AUTO",
+  "illustrative": false,
+  "cites_detection": false,
+  "generated_at": "2027-01-01T15:40:35.810Z",
+  "usage": {
+    "input": 3510,
+    "output": 980
+  },
+  "opsec": {
+    "verdict": "PASS",
+    "reasons": []
+  },
+  "effective_tier": "AUTO"
+}
