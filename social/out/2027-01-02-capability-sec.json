@@ -1,0 +1,31 @@
+{
+  "caption": "A command picture is only as good as its audit trail. Our C4ISR layer timestamps every alert the moment it reaches a unit's existing channel — radio relay, SMS gateway, the messaging app dispatch already uses. No new devices, no new radios to issue. It runs on infrastructure a state already has.\n\nWhat it confirms: the alert was sent, and when it was opened. That single fact changes accountability. A commander can see which unit acknowledged a tasking and which didn't, across every channel, on one timeline.\n\nWhat it cannot confirm: that the unit acted on it. Acknowledgement is not response. A patrol can open an alert and still be five kilometres out, under-resourced, or stood down for another call. The system gives you visibility into the decision cycle. It does not close the distance between dispatch and boots on the ground — that's still a command decision, made by a human, with the resources a state actually has.",
+  "thread": [
+    "C4ISR doesn't need new radios. It pushes alerts into the channels a unit already uses — radio relay, SMS, the messaging app dispatch runs on — and timestamps when each one is opened.",
+    "That gives a commander one honest fact: who acknowledged the tasking, and when, across every unit on one timeline. No more guessing which channel the report landed on.",
+    "The limit: acknowledgement isn't response. A unit can open an alert and still be too far out, too thin, or committed elsewhere. The system shows the decision cycle. It doesn't shorten the distance to the scene.",
+    "That call — resource the patrol, reroute it, accept the delay — stays with the commander. The system reports. It doesn't command."
+  ],
+  "card": {
+    "eyebrow": "Command accountability",
+    "headline": "It confirms receipt, not <em>response</em>",
+    "sub": "C4ISR timestamps when an alert reaches a unit's existing channel and when it's opened. It cannot confirm the unit closed the distance to the scene.",
+    "footright": "C4ISR / dispatch"
+  },
+  "rationale": "Introduces a fresh, concrete capability (alert acknowledgement and accountability across existing channels) distinct from prior posts about decision-cycle gaps and multi-radio fragmentation, with a sharply honest limit.",
+  "pillar": "CAPABILITY",
+  "practice": "SECURITY",
+  "tier": "APPROVE",
+  "illustrative": false,
+  "cites_detection": false,
+  "generated_at": "2027-01-02T14:19:49.799Z",
+  "usage": {
+    "input": 3575,
+    "output": 1162
+  },
+  "opsec": {
+    "verdict": "PASS",
+    "reasons": []
+  },
+  "effective_tier": "APPROVE"
+}
